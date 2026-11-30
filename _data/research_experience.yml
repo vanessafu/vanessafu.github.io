@@ -8,7 +8,6 @@
   role: Efficient Multimodal Learning for Depression Severity Estimation
   org: Technical University of Munich          # TODO: chair / lab name
   org_url: ""
-  location: Munich, Germany
   description: |
     - Developing efficient **regression models to predict PHQ-8** depression scores on the E-DAIC dataset.
     - Exploring **embedding-based retrieval and LLMs** for transcript-based symptom assessment.
@@ -23,7 +22,6 @@
   role: "Bachelor's Thesis — Cross-Lingual Transfer and Language Independence in Multilingual Mathematical Reasoning"
   org: Technical University of Munich
   org_url: https://www.tum.de
-  location: Munich, Germany
   description: |
     - Investigating **whether machine-translation fine-tuning improves mathematical reasoning** of LLMs in low-resource languages.
     - Exploring the language independence of mathematical reasoning through **cross-lingual transfer experiments**.

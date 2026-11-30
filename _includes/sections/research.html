@@ -4,25 +4,11 @@
   <div class="wrap">
     {% include section-head.html num=include.num s=include.s %}
 
-    {%- if site.data.research %}
-    <div class="sub-head reveal">
-      <h3>Research Interests</h3>
-    </div>
-    <ul class="rkw reveal">
-      {%- for t in site.data.research %}
-      <li class="rkw-row" style="--c: var(--{{ t.color | default: 'sage' }})">
-        <h4><svg class="orn" aria-hidden="true"><use href="#orn-bloom"/></svg>{{ t.title }}</h4>
-        <ul class="tags">{% for k in t.keywords %}<li class="tag">{{ k }}</li>{% endfor %}</ul>
-      </li>
-      {%- endfor %}
-    </ul>
-    {%- endif %}
-
     {%- if site.data.research_experience %}
     <div class="sub-head reveal">
       <h3>Research Experience</h3>
     </div>
-    <ol class="tl">
+    <ol class="tl research-tl">
       {%- for e in site.data.research_experience %}
       {% include tl-item.html e=e type="research" %}
       {%- endfor %}

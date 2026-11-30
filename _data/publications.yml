@@ -7,7 +7,7 @@
 #  - tldr: one-sentence takeaway, always visible
 # ---------------------------------------------------------------
 - title: "Zolint at WMT 2026: A Multitask LLM Submission for the Low-Resource Ukrainian Track"
-  authors: Zitong Fu, et al.                   # TODO: full author list, exactly as in the paper
+  authors: Lingchu Yang*, Zitong Fu*, Kathy Hämmerl, Masaki Ito              # TODO: full author list, exactly as in the paper
   venue: Proceedings of the Eleventh Conference on Machine Translation (WMT 2026), co-located with EMNLP
   abbr: WMT
   year: 2026

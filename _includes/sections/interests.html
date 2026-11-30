@@ -2,18 +2,31 @@
   <div class="wrap">
     {% include section-head.html num=include.num s=include.s %}
 
-    <ul class="beyond sec-body">
+    <div class="gallery">
       {%- for b in site.data.interests %}
-      <li class="card reveal" style="--c: var(--{{ b.color | default: 'sage' }})">
-        <svg viewBox="0 0 200 150" data-glyph="{{ b.glyph | default: 'branch' }}" data-seed="{{ forloop.index | times: 53 }}" aria-hidden="true"></svg>
-        <span class="no">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-        <div>
-          <h4>{{ b.title }}</h4>
-          <p>{{ b.text }}</p>
-          {%- if b.note %}<p class="card-note">{{ b.note }}</p>{% endif %}
+      <figure class="art art-{{ b.id }} wood-{{ b.wood | default: 'dark' }} reveal">
+        <div class="frame{% if b.photos.size > 1 %} frame-multi{% endif %}">
+          {%- for ph in b.photos %}
+          <span class="cell"><img src="{{ ph.src | relative_url }}" alt="{{ ph.alt }}" loading="lazy" decoding="async"{% if ph.focus %} style="object-position: {{ ph.focus }}"{% endif %}></span>
+          {%- endfor %}
         </div>
-      </li>
+        <figcaption class="plaque">
+          <span class="no">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+          <span class="t">{{ b.title }}</span>
+          {%- if b.note %}<span class="n">{{ b.note }}</span>{% endif %}
+        </figcaption>
+      </figure>
       {%- endfor %}
-    </ul>
+
+      <aside class="wall-label reveal" aria-label="About these interests">
+        <p class="wl-kicker"><svg class="orn" aria-hidden="true"><use href="#orn-bloom"/></svg>Wall text</p>
+        <h3>Outside the lab</h3>
+        <ol>
+          {%- for b in site.data.interests %}
+          <li><span class="no">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><p><strong>{{ b.title }}</strong> — {{ b.text }}</p></li>
+          {%- endfor %}
+        </ol>
+      </aside>
+    </div>
   </div>
 </section>

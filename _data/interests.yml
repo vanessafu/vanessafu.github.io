@@ -1,26 +1,64 @@
 # ---------------------------------------------------------------
-#  Interests — hobbies, shown as small "specimen" cards.
-#  (Research interests live in profile.yml → about.interests)
-#  color = palette name, glyph = weave | curve | field | wave | branch | contour
-#  note  = optional small line at the bottom (e.g. what you're into right now)
+#  Interests — a small "gallery wall" of framed photos.
+#  id:     photography | traveling | bouldering | musical | plants
+#          (order here = numbering on the wall, read left→right, top→bottom)
+#          (sets the frame's place on the wall; see .art-<id> in main.css)
+#  photos: one or more images (several = a multi-photo frame)
+#          focus: optional crop focus, e.g. "50% 30%" (x y)
+#  note:   small text on the plaque under the frame
+#  text:   one line for the wall label next to the frames
+#  wood:   frame colour — dark | oak | black | white
 # ---------------------------------------------------------------
-- title: Film photography                  # TODO: make these yours
-  text: 35mm, mostly expired stock — fog, windows, plants.
-  note: Currently shooting Portra 400
-  color: mauve
-  glyph: contour
-- title: Botanical drawing
-  text: Pressed flowers & pencil studies of things that grow slowly.
-  note: Sketchbook no. 7
-  color: sage
-  glyph: branch
-- title: Generative art
-  text: Small systems with simple rules and unexpected shapes.
-  note: This site's plants are one
-  color: blue
-  glyph: curve
-- title: Languages
-  text: Collecting words that have no translation.
-  note: Learning Japanese
-  color: butter
-  glyph: weave
+- id: photography
+  title: Photography
+  note: Fog · rain · city lights
+  text: Light, weather and cities — mostly at the edges of the day.
+  wood: dark
+  photos:
+    - src: /assets/img/interests/photo-fog.jpg
+      alt: Coloured riverside houses glowing through morning fog, birds over a red iron bridge
+      focus: "50% 45%"
+    - src: /assets/img/interests/photo-clock.jpg
+      alt: A station clock hanging in front of a rainy street with people under umbrellas
+    - src: /assets/img/interests/photo-river.jpg
+      alt: A white suspension bridge and a lit-up riverside city at blue hour
+
+- id: traveling
+  title: Traveling
+  note: Seaside cliffs
+  text: Coastlines, old towns and long walks with a camera.
+  wood: oak
+  photos:
+    - src: /assets/img/interests/travel-cliffs.jpg
+      alt: White chalk cliffs above a turquoise sea, people walking on the green clifftop
+      focus: "50% 60%"
+
+- id: bouldering
+  title: Bouldering
+  note: Indoor wall
+  text: Puzzles you solve with your hands and feet.
+  wood: oak
+  photos:
+    - src: /assets/img/interests/bouldering.jpg
+      alt: A climber reaching across purple and white holds on an indoor bouldering wall
+      focus: "50% 40%"
+
+- id: musical
+  title: Musicals
+  note: Curtain call
+  text: Live theatre — and the songs that stay with you afterwards.
+  wood: black
+  photos:
+    - src: /assets/img/interests/musical-stage.jpg
+      alt: The cast taking a bow on a warmly lit wooden stage set
+      focus: "50% 70%"
+
+- id: plants
+  title: Plants & Nature
+  note: On instant film
+  text: Small green things on the windowsill, big green places outside.
+  wood: white
+  photos:
+    - src: /assets/img/interests/plants.jpg
+      alt: A hand holding a small potted plant with round trailing leaves, on instant film
+      focus: "50% 42%"

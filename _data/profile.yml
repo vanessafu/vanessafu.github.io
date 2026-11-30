@@ -12,12 +12,12 @@ job_title: Informatics @ TUM · Undergraduate
 # Exactly as it appears in author lists — it gets highlighted in Publications.
 author_name: Zitong Fu
 
-tagline: Exploring how language models reason across languages — and building the systems that put them to work.
+tagline: Looking beyond the observable, searching for patterns that generalize.
 roles: [Multilingual NLP, LLMs, Applied AI]
 location: Munich, Germany
 current: B.Sc. thesis on multilingual mathematical reasoning · TUM   # shown as "Now" in the hero
 email: zitongfu12@gmail.com
-cv: ""                            # e.g. /assets/pdf/cv.pdf — leave "" to hide the CV link
+cv: /assets/pdf/Zitong_Fu_CV.pdf                         # e.g. /assets/pdf/cv.pdf — leave "" to hide the CV link
 
 # ---- Sections: reorder, rename or delete lines to change the page ----
 # icon: leaf | sprig | bloom | spiral | apple | swallow   (small hand-drawn ornament)
@@ -35,7 +35,7 @@ sections:
     tint: mauve
   - id: research
     title: Research
-    note: Interests, experience & publications
+    note: Experience & publications
     icon: apple
     tint: blue
   - id: projects
@@ -56,42 +56,39 @@ sections:
 # ---- About ----
 about:
   lede: >-
-    I study how large language models *reason across languages* — and I build
-    the end-to-end systems that put them to work.
+    I’m fascinated by the underlying structures that connect seemingly disparate phenomena. Through mathematics and machine learning, I explore how knowledge is represented, transferred, and generalized across languages and modalities. Beyond research, I build end-to-end systems, from model development and experimentation to full-stack applications.
   body:
     - >-
       I'm a Computer Science (Informatik) undergraduate at the **Technical University
       of Munich**, with a strong software-engineering foundation and hands-on
       experience in **LLM fine-tuning (LoRA)**, generative AI, RAG and full-stack development.
     - >-
-      My research sits between **multilingual NLP**, **mathematical reasoning** and
-      **interpretability**: my bachelor's thesis asks whether reasoning in LLMs is
-      language-independent, and I also work on multimodal (speech + text) models
-      for mental-health assessment. I'm looking to grow further in AI/ML and LLM
+      My research sits between **multilingual NLP**, **representation learning &
+      interpretability** of LLMs and **multimodal learning**: my bachelor's thesis asks
+      whether reasoning in LLMs is language-independent, and I also work on multimodal
+      (speech + text) models for mental-health assessment, with a growing interest in
+      medical imaging. I'm looking to grow further in AI/ML and LLM
       engineering and research.
 
   # Research interests — the numbered list next to the intro
   interests:
     - title: Multilingual & low-resource NLP
-      text: Making models work where data is scarce and noisy.
+      text: Making language models work where data is scarce and noisy — and transfer across languages.
       keywords: [low-resource MT, cross-lingual transfer, data curation]
-    - title: Mathematical reasoning
-      text: Is reasoning in LLMs language-independent — and does translation training help it transfer?
-      keywords: [math reasoning, fine-tuning, transfer]
-    - title: Interpretability
-      text: How reasoning is encoded and processed in a model's latent space.
-      keywords: [Logit Lens, layer ablation, activation steering]
-    - title: Multimodal & reliable AI
-      text: Speech, text and vision together — with confidence and sources you can check.
-      keywords: [ASR, WavLM, RAG, human-in-the-loop]
+    - title: Representation learning & interpretability
+      text: What LLMs learn in their latent spaces, and how knowledge and reasoning are encoded there.
+      keywords: [LLM representations, Logit Lens, ablation, activation steering]
+    - title: Multimodal & medical AI
+      text: Learning across speech, text and images — including medical image reconstruction.
+      keywords: [audio-text, CT / MRI / PET, image reconstruction]
 
   # Toolbox — compact rows under the intro
   skills:
     - label: AI / ML
       items: [PyTorch, scikit-learn, Hugging Face Transformers, PEFT / LoRA, RAG]
     - label: Programming
-      items: [Python, Java, C/C++]
+      items: [Python, Java, C/C++, R]
     - label: Web & tools
-      items: [Node.js, React, Spring Boot, Git, Docker, PostgreSQL, ChromaDB]
-    - label: Spoken
+      items: [Node.js, React, Spring Boot, Git, Docker, PostgreSQL, ChromaDB, FastAPI]
+    - label: Languages
       items: [Chinese (native), English, German]
