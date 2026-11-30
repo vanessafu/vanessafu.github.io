@@ -9,6 +9,34 @@
 
   const NS = 'http://www.w3.org/2000/svg';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+
+  /* ---------------------------------------------------------------
+     Theme: light / dark ("frosted night").
+     The initial value is resolved in <head> before first paint.
+     --------------------------------------------------------------- */
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const savedTheme = () => { try { return localStorage.getItem('theme'); } catch (e) { return null; } };
+  const themeBtn = document.querySelector('[data-theme-toggle]');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const applyTheme = (t) => {
+    root.setAttribute('data-theme', t);
+    if (themeMeta) themeMeta.setAttribute('content', t === 'dark' ? '#121015' : '#F0EDE2');
+    if (themeBtn) themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    document.dispatchEvent(new CustomEvent('themechange', { detail: t }));
+  };
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', next); } catch (e) { /* private mode: still switch */ }
+      applyTheme(next);
+    });
+  }
+  darkQuery.addEventListener('change', (e) => {
+    const s = savedTheme();
+    if (s !== 'dark' && s !== 'light') applyTheme(e.matches ? 'dark' : 'light');
+  });
 
   const svgEl = (tag, attrs = {}, parent) => {
     const n = document.createElementNS(NS, tag);
@@ -206,6 +234,8 @@
   const PALETTES = {
     light: ['#E9EAE2', '#9FB298', '#B79DB2', '#8EA2B5', '#D9A3B0', '#E7DB9C', '#DCD0E2'],
     dark:  ['#2C2331', '#7A3A39', '#4D6478', '#6E5873', '#B57F90', '#A9786A', '#5A4462'],
+    // hero in dark mode: matte black glass with olive, plum, eye-blue, brick and an orchid glow
+    night: ['#110F14', '#3C4630', '#4A2F52', '#1D3352', '#6E2A2E', '#7C4F7B', '#28243F'],
   };
 
   const VERT = `attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}`;
@@ -251,6 +281,9 @@ void main(){
   vec3 lite=mix(u_c[4],vec3(1.,.995,.98),u_light);
   col=mix(col,lite,th*mix(.10,.14,u_light));
   col=mix(col,lite,md*.12);
+  // photographic vignette on dark palettes
+  float vig=smoothstep(1.3,.3,length((v-vec2(.55,.5))*vec2(asp*.75,1.)));
+  col*=mix(.55+.45*vig,1.,u_light);
   // analog grain, flickering at ~12fps like film
   col+=(hash(floor(gl_FragCoord.xy)+fract(floor(u_time*12.)*.618)*91.7)-.5)*mix(.065,.055,u_light);
   gl_FragColor=vec4(col,1.);
@@ -278,9 +311,14 @@ void main(){
 
     const U = (n) => gl.getUniformLocation(prog, n);
     const uRes = U('u_res'), uTime = U('u_time'), uMouse = U('u_mouse'), uMstr = U('u_mstr');
-    const mode = canvas.dataset.flow === 'dark' ? 'dark' : 'light';
-    gl.uniform1f(U('u_light'), mode === 'light' ? 1 : 0);
-    gl.uniform3fv(U('u_c'), new Float32Array(PALETTES[mode].flatMap(hex)));
+    const uLight = U('u_light'), uC = U('u_c');
+    const setPalette = () => {
+      const mode = canvas.dataset.flow === 'dark' ? 'dark'
+        : root.getAttribute('data-theme') === 'dark' ? 'night' : 'light';
+      gl.uniform1f(uLight, mode === 'light' ? 1 : 0);
+      gl.uniform3fv(uC, new Float32Array(PALETTES[mode].flatMap(hex)));
+    };
+    setPalette();
 
     // render at reduced resolution: softer, cheaper, and the grain reads as film
     const SCALE = 0.5;
@@ -318,6 +356,7 @@ void main(){
 
     draw(0);
     canvas.classList.add('is-live');
+    document.addEventListener('themechange', () => { setPalette(); draw(performance.now()); });
     if (reduceMotion) return;
 
     let visible = false, raf = 0;

@@ -1,13 +1,19 @@
 {%- assign p = site.data.profile -%}
 <header class="nav" data-nav>
   <a class="brand" href="#top" aria-label="{{ p.name }} — back to top"><svg class="orn" aria-hidden="true"><use href="#orn-bloom"/></svg>{{ p.monogram | default: p.name }}</a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Index</button>
-  <ul class="nav-links" id="nav-links">
-    {%- for s in p.sections %}
-    <li><a href="#{{ s.id }}" data-spy="{{ s.id }}"><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>{{ s.title }}</a></li>
-    {%- endfor %}
-    {%- if p.cv and p.cv != "" %}
-    <li><a href="{{ p.cv | relative_url }}" target="_blank" rel="noopener">CV&nbsp;↗</a></li>
-    {%- endif %}
-  </ul>
+  <div class="nav-right">
+    <ul class="nav-links" id="nav-links">
+      {%- for s in p.sections %}
+      <li><a href="#{{ s.id }}" data-spy="{{ s.id }}"><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>{{ s.title }}</a></li>
+      {%- endfor %}
+      {%- if p.cv and p.cv != "" %}
+      <li><a href="{{ p.cv | relative_url }}" target="_blank" rel="noopener">CV&nbsp;↗</a></li>
+      {%- endif %}
+    </ul>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
+      <svg class="orn to-dark" aria-hidden="true"><use href="#orn-moon"/></svg>
+      <svg class="orn to-light" aria-hidden="true"><use href="#orn-bloom"/></svg>
+    </button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Index</button>
+  </div>
 </header>
