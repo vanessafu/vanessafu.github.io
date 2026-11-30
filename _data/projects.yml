@@ -1,60 +1,60 @@
 # ---------------------------------------------------------------
 #  Projects — shown as rows on a timeline (newest first).
-#  period:     shown in the left column (e.g. "2025 — 2026" or "2024")
+#  period:     shown in the left column (e.g. "May 2026 — Jul 2026" or "Nov 2026")
 #  colors:     two palette names for the thumbnail plate
 #              (blue, sage, olive, mauve, plum, brick, rose, butter, apricot)
 #  glyph:      weave | curve | field | wave | branch | contour
 #  highlights: short bullet points (results, numbers, what you did)
 # ---------------------------------------------------------------
-- title: Polyglot Math Bench
-  kind: Research tool
-  period: 2025 — 2026
-  role: Lead developer
-  colors: [plum, olive]
+- title: SiteVox
+  kind: Hackathon · Applied AI system
+  period: Nov 2026
+  role: TUM.ai Construction Hackathon
+  colors: [olive, blue]
   glyph: contour
   text: >-
-    A parallel benchmark and evaluation harness for mathematical reasoning
-    across twelve languages, with step-level consistency metrics.
+    A local, multilingual, multimodal AI assistant for construction-site
+    management and documentation, on mobile and desktop.
   highlights:
-    - 12 languages · 8.4k parallel problems · 30+ models evaluated
-    - Basis of our EMNLP 2026 paper
-  tags: [Python, PyTorch, HF Datasets, vLLM]
+    - Integrated ASR, VLMs and LLMs; a RAG pipeline retrieves legal regulations and project documents for site tracking and reporting
+    - "Reliable AI: confidence estimation, source references and human-in-the-loop verification"
+    - Synthesised and open-sourced a multimodal evaluation dataset of realistic construction scenarios (DE / EN / PL / TR)
+  tags: [ASR, VLMs, LLMs, RAG]
   links:
-    - label: GitHub
-      url: "#"
-    - label: Paper
-      url: "#"
+    - label: Dataset
+      url: https://huggingface.co/datasets/vanessaaaa1224/sitevox-scenarios
+    # - label: GitHub
+    #   url: ""
 
-- title: Latent Garden
-  kind: Visualisation
-  period: "2025"
-  role: Solo project
-  colors: [blue, rose]
+- title: CareerCompass
+  kind: GenAI web application
+  period: May 2026 — Jul 2026
+  role: Presented at RETHINK.MITTELSTAND 2026
+  colors: [plum, rose]
+  glyph: branch
+  text: >-
+    A multi-dimensional RAG recommendation framework for career paths and
+    skill-gap analysis.
+  highlights:
+    - Built a skill ontology with transitive closure to capture implicit skill relationships — much better skill coverage and gap analysis
+    - Applied MMR reranking to balance relevance and diversity, reducing near-duplicate recommendations
+  tags: [RAG, Knowledge graph, MMR, GenAI]
+  # links:                                     # TODO: add Demo / GitHub links
+  #   - label: GitHub
+  #     url: ""
+
+- title: Tourism Recommender System
+  kind: Recommender system
+  period: Oct 2025 — Jan 2026
+  role: Backend & front-end
+  colors: [sage, butter]
   glyph: field
   text: >-
-    An interactive explorer for embedding spaces — sentences grow as
-    branches, clusters bloom where meanings meet.
+    An end-to-end recommendation system for travel destinations.
   highlights:
-    - Renders 100k embeddings at 60 fps in the browser
-  tags: [TypeScript, WebGL, UMAP]
-  links:
-    - label: Demo
-      url: "#"
-    - label: GitHub
-      url: "#"
-
-- title: Spectral Sketches
-  kind: Audio ML
-  period: "2024"
-  role: Course project · team of 3
-  colors: [sage, mauve]
-  glyph: wave
-  text: >-
-    Self-supervised audio embeddings for few-shot sound classification,
-    trained on field recordings.
-  highlights:
-    - +9% few-shot accuracy over a supervised baseline on ESC-50
-  tags: [PyTorch, torchaudio]
-  links:
-    - label: GitHub
-      url: "#"
+    - Built the recommendation backend — data preprocessing, filtering and embedding-based ranking
+    - Redesigned and implemented the entire new front-end UI and integrated it with the existing system
+  tags: [Embeddings, Ranking, Full-stack]
+  # links:                                     # TODO: add links
+  #   - label: GitHub
+  #     url: ""

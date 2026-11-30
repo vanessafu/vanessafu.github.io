@@ -1,68 +1,77 @@
 # ---------------------------------------------------------------
 #  Experience timeline (newest first).
-#  type: education | research | industry | teaching  → sets the leaf colour
+#  type: education | research | industry   → sets the butterfly colour
+#        (industry is shown as "Work" in the legend)
 #  description: Markdown (a "- " list works well)
 #  details: optional label/value pairs shown as a compact table
 #           (supervisor, thesis, grade, team, ...)
 # ---------------------------------------------------------------
-- start: 2025
+- start: Oct 2026
   end: Present
-  role: Research Assistant                                   # TODO
-  org: Your Lab / Research Group
+  role: Efficient Multimodal Learning for Depression Severity Estimation
+  org: Technical University of Munich          # TODO: chair / lab name
   org_url: ""
   location: Munich, Germany
   type: research
   description: |
-    - Multilingual evaluation of mathematical reasoning in large language models.
-    - Probing how numerical and logical structure is represented across languages.
-    - Co-authored two papers (EMNLP 2026, WMT 2026).
+    - Developing efficient **regression models to predict PHQ-8** depression scores on the E-DAIC dataset.
+    - Exploring **embedding-based retrieval and LLMs** for transcript-based symptom assessment.
+    - Investigating **audio-text learning with WavLM**, using teacher-student residual learning to capture information beyond text-based predictions.
   details:
-    - label: Supervisor
-      value: Prof. Name Surname
     - label: Focus
-      value: Multilingual reasoning, evaluation
-  tags: [Multilingual NLP, LLM Evaluation, PyTorch]
+      value: LLM fine-tuning · ASR · Multi-modality
+  tags: [Multimodal, WavLM, LLMs, E-DAIC]
 
-- start: 2024
-  end: 2025
-  role: Machine Learning Intern                              # TODO
-  org: Company Name
-  org_url: ""
-  location: Munich, Germany
-  type: industry
-  description: |
-    - Built and evaluated audio representation models for downstream classification.
-    - Shipped a data pipeline that cut experiment turnaround from days to hours.
-  details:
-    - label: Team
-      value: Applied ML · Audio
-  tags: [Audio ML, Representation Learning]
-
-- start: 2023
-  end: 2024
-  role: Teaching Assistant — Introduction to Machine Learning   # TODO
+- start: Sep 2026
+  end: Present
+  role: "Bachelor's Thesis — Cross-Lingual Transfer and Language Independence in Multilingual Mathematical Reasoning"
   org: Technical University of Munich
   org_url: https://www.tum.de
   location: Munich, Germany
-  type: teaching
+  type: research
   description: |
-    Led weekly tutorials and designed programming exercises for 200+ students.
-  tags: [Teaching]
+    - Investigating **whether machine-translation fine-tuning improves mathematical reasoning** of LLMs in low-resource languages.
+    - Exploring the language independence of mathematical reasoning through **cross-lingual transfer experiments**.
+    - **Interpretability:** applying layer ablation, Logit Lens and activation steering to examine how mathematical reasoning is encoded in LLM latent spaces.
+  details:
+    - label: Area
+      value: Multilingual NLP · Mathematical Reasoning · Interpretability
+  tags: [Multilingual NLP, Math Reasoning, Interpretability]
 
-- start: 2020
-  end: 2023
-  role: B.Sc. Informatics
+- start: May 2026
+  end: Dec 2026
+  role: Full-Stack Developer (HiWi) — working student
+  org: Chair of Electronic Design Automation, TUM
+  org_url: ""                                  # TODO: chair website
+  location: Munich, Germany
+  type: industry
+  description: |
+    - **Solely implemented and delivered an end-to-end full-stack website**: a learning platform for TUM students.
+    - Owned the complete software lifecycle, from requirements analysis to deployment.
+  tags: [Full-stack, Web development]
+
+- start: May 2026
+  end: Aug 2026
+  role: "Zolint at WMT 2026 — Multitask LLM Submission, Low-Resource Ukrainian Track"
+  org: WMT 2026 Shared Task (EMNLP)
+  org_url: https://www2.statmt.org/wmt26/
+  location: ""                                 # TODO: optional
+  type: research
+  description: |
+    - **Data curation:** built a multi-stage preprocessing pipeline (structural filtering, LID, semantic assessment, deduplication) to counter data scarcity and noise in low-resource settings.
+    - **Model tuning:** optimised fine-tuning strategies for Qwen 2B models — hyperparameter tuning and multi-task optimisation to resolve task interference.
+  details:
+    - label: Output
+      value: Paper in the Proceedings of the Eleventh Conference on Machine Translation (WMT)
+  tags: [Low-resource MT, Qwen, Data curation, Multi-task]
+
+- start: Oct 2023
+  end: Present
+  role: B.Sc. Informatik (Computer Science)
   org: Technical University of Munich
   org_url: https://www.tum.de
   location: Munich, Germany
   type: education
   description: |
-    Focus on machine learning and natural language processing.
-  details:
-    - label: Thesis
-      value: Cross-lingual Transfer in Pretrained Language Models
-    - label: Grade
-      value: "1.3"
-    - label: Courses
-      value: Machine Learning · NLP · Probability Theory · Linear Algebra
-  tags: [Machine Learning, NLP, Mathematics]
+    Computer science with a focus on AI/ML, LLMs and software engineering.
+  tags: [Computer Science, Machine Learning]

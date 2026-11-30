@@ -235,9 +235,9 @@
   const PALETTES = {
     light: { spread: 1.0,  c: ['#E9EAE2', '#9FB298', '#B79DB2', '#8EA2B5', '#D9A3B0', '#E7DB9C', '#DCD0E2'] },
     dark:  { spread: 1.0,  c: ['#2C2331', '#7A3A39', '#4D6478', '#6E5873', '#B57F90', '#A9786A', '#5A4462'] },
-    // hero in dark mode: the contact palette's softness, quieter — matte black glass,
-    // olive mist, plum, eye-blue, a low brick ember and an orchid haze
-    night: { spread: 1.35, c: ['#1C171F', '#34475A', '#402E47', '#22314A', '#444B30', '#5C435E', '#3D3029'] },
+    // hero in dark mode: one continuous dusk — olive mist falling into ink-blue and
+    // velvet violet, with a breath of warm peach low down (all close in value, so they melt)
+    night: { spread: 1.5,  c: ['#16131A', '#434C33', '#40304B', '#4A363B', '#46395E', '#272E50', '#2C3147'] },
   };
 
   const VERT = `attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}`;
@@ -247,7 +247,7 @@ varying vec2 v;
 uniform vec2 u_res; uniform float u_time; uniform vec2 u_mouse; uniform float u_mstr; uniform float u_light;
 uniform float u_spread;
 uniform vec3 u_c[7];
-uniform vec4 u_rip[8];   // ripples: x, y, birth time, strength
+uniform vec4 u_rip[8];   // ripples: x, y, birth time, strength (all zero = no ripples)
 float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x), mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x), u.y); }
@@ -267,15 +267,22 @@ void main(){
     if(age<0.||age>4.) continue;
     vec2 dd=(v-R.xy)*vec2(asp,1.);
     float dist=length(dd);
-    float front=age*.17;
-    float env=exp(-pow((dist-front)*8.,2.))*exp(-age*.95)*R.w*smoothstep(0.,.1,age);
-    float wave=sin((dist-front)*52.)*env;
+    // the ring is not a perfect circle: its radius wobbles with direction and with
+    // the water around it, like a drop falling on a moving surface
+    vec2 dir=dd/(dist+.001);
+    float wob=(noise(dir*1.7+R.xy*23.+R.z)-.5)*.11+(noise(v*9.+R.z*.37)-.5)*.05;
+    float dw=dist*(1.+wob);
+    float front=age*.15;
+    float x=dw-front;
+    float env=exp(-pow(x*8.5,2.))*exp(-age*1.)*R.w*smoothstep(0.,.12,age);
+    // two wavelengths beating against each other -> uneven, broken crests
+    float wave=(sin(x*56.)*.7+sin(x*89.+wob*25.)*.3)*env*(.6+.8*noise(dir*3.+R.z));
     disp+=dd/(dist+.001)*wave;
     ring+=wave;
   }
 
   vec2 k=vec2(asp,1.)*1.1;
-  vec2 p=v*k+disp*.3, mp=u_mouse*k;
+  vec2 p=v*k+disp*.2, mp=u_mouse*k;
   // the cursor stirs the water: a soft swirl around it
   vec2 d=(v-u_mouse)*vec2(asp,1.);
   float md=exp(-dot(d,d)*4.)*u_mstr;
@@ -302,8 +309,8 @@ void main(){
   vec3 sheen=mix(vec3(.80,.74,.86),vec3(1.,.995,.98),u_light);   // light caught on the water
   col=mix(col,lite,th*mix(.10,.14,u_light));
   // ripple crests catch light, troughs darken slightly
-  col=mix(col,sheen,clamp(ring,0.,1.)*mix(.22,.30,u_light));
-  col*=1.-clamp(-ring,0.,1.)*.07;
+  col=mix(col,sheen,clamp(ring,0.,1.)*mix(.17,.23,u_light));
+  col*=1.-clamp(-ring,0.,1.)*.05;
   col=mix(col,sheen,md*mix(.10,.16,u_light));
   // photographic vignette on dark palettes
   float vig=smoothstep(1.35,.3,length((v-vec2(.55,.5))*vec2(asp*.75,1.)));
@@ -378,17 +385,18 @@ void main(){
       const r = canvas.getBoundingClientRect();
       return [(e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height];
     };
+    const ripples = canvas.hasAttribute('data-ripples');
     host.addEventListener('pointermove', (e) => {
       [mouse.tx, mouse.ty] = toUV(e);
       mouse.ts = 1;
-      // drop a ripple every ~60px of travel, like a fingertip trailed through water
+      // drop a ripple every ~80px of travel, like a fingertip trailed through water
       const now = performance.now();
-      if (Math.hypot(e.clientX - last.x, e.clientY - last.y) > 60 && now - last.t > 90) {
-        addRipple(mouse.tx, mouse.ty, 0.6);
+      if (ripples && Math.hypot(e.clientX - last.x, e.clientY - last.y) > 80 && now - last.t > 120) {
+        addRipple(mouse.tx, mouse.ty, 0.42 + Math.random() * 0.16);
         last.x = e.clientX; last.y = e.clientY; last.t = now;
       }
     }, { passive: true });
-    host.addEventListener('pointerdown', (e) => { const [x, y] = toUV(e); addRipple(x, y, 1.2); });
+    if (ripples) host.addEventListener('pointerdown', (e) => { const [x, y] = toUV(e); addRipple(x, y, 0.9); });
     host.addEventListener('pointerleave', () => { mouse.ts = 0; });
 
     const draw = (now) => {

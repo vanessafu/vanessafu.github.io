@@ -3,20 +3,20 @@
 #  Text fields accept Markdown (links, *italics*, **bold**).
 # ---------------------------------------------------------------
 
-name: Vanessa Fu
-first_name: Vanessa
+name: Zitong Fu
+first_name: Zitong
 last_name: Fu
-monogram: V.F.
-job_title: Computer Science & AI Researcher
+monogram: Z.F.
+job_title: Informatics @ TUM · LLM & NLP Research
 
 # Exactly as it appears in author lists — it gets highlighted in Publications.
-author_name: Vanessa Fu
+author_name: Zitong Fu
 
-tagline: Exploring intelligence, language, and the representations that connect them.
-roles: [Computer Science, AI Research, Machine Learning]
+tagline: Exploring how language models reason across languages — and building the systems that put them to work.
+roles: [Multilingual NLP, LLMs, Applied AI]
 location: Munich, Germany
-current: Research Assistant · Technical University of Munich   # TODO — shown as "Now" in the hero
-email: hello@example.com          # TODO: your email
+current: B.Sc. thesis on multilingual mathematical reasoning · TUM   # shown as "Now" in the hero
+email: zitongfu12@gmail.com
 cv: ""                            # e.g. /assets/pdf/cv.pdf — leave "" to hide the CV link
 
 # ---- Sections: reorder, rename or delete lines to change the page ----
@@ -56,41 +56,42 @@ sections:
 # ---- About ----
 about:
   lede: >-
-    I study how language models *represent* meaning across languages —
-    and how those representations support, or quietly undermine, reasoning.
+    I study how large language models *reason across languages* — and I build
+    the end-to-end systems that put them to work.
   body:
     - >-
-      I'm a computer science researcher based in Munich. My work sits between
-      **multilingual NLP**, **mathematical reasoning** and **representation learning**:
-      I'm interested in what models actually learn, how that knowledge transfers
-      between languages, and how we can measure it honestly.
+      I'm a Computer Science (Informatik) undergraduate at the **Technical University
+      of Munich**, with a strong software-engineering foundation and hands-on
+      experience in **LLM fine-tuning (LoRA)**, generative AI, RAG and full-stack development.
     - >-
-      Before research, I trained in Informatics at the Technical University of Munich.
-      I'm currently looking for **PhD positions** and research collaborations
-      starting in 2027.
+      My research sits between **multilingual NLP**, **mathematical reasoning** and
+      **interpretability**: my bachelor's thesis asks whether reasoning in LLMs is
+      language-independent, and I also work on multimodal (speech + text) models
+      for mental-health assessment. I'm looking to grow further in AI/ML and LLM
+      engineering and research.
 
   # Research interests — the numbered list next to the intro
   interests:
-    - title: Cross-lingual representations
-      text: What is shared between languages inside a model, and what is not.
-      keywords: [multilingual LMs, transfer, alignment]
-    - title: Reasoning & faithfulness
-      text: When a chain of thought is an explanation — and when it is decoration.
-      keywords: [math reasoning, CoT, evaluation]
-    - title: Evaluation methodology
-      text: Benchmarks that measure the thing we think they measure.
-      keywords: [benchmarks, robustness, contamination]
-    - title: Geometry of latent spaces
-      text: Structure, curvature and clusters in learned embeddings.
-      keywords: [probing, interpretability]
+    - title: Multilingual & low-resource NLP
+      text: Making models work where data is scarce and noisy.
+      keywords: [low-resource MT, cross-lingual transfer, data curation]
+    - title: Mathematical reasoning
+      text: Is reasoning in LLMs language-independent — and does translation training help it transfer?
+      keywords: [math reasoning, fine-tuning, transfer]
+    - title: Interpretability
+      text: How reasoning is encoded and processed in a model's latent space.
+      keywords: [Logit Lens, layer ablation, activation steering]
+    - title: Multimodal & reliable AI
+      text: Speech, text and vision together — with confidence and sources you can check.
+      keywords: [ASR, WavLM, RAG, human-in-the-loop]
 
   # Toolbox — compact rows under the intro
   skills:
-    - label: Languages
-      items: [Python, C++, TypeScript, SQL, LaTeX]
-    - label: ML / NLP
-      items: [PyTorch, JAX, Hugging Face, vLLM, scikit-learn]
-    - label: Research
-      items: [LLM evaluation, probing, multilingual benchmarks, statistics]
+    - label: AI / ML
+      items: [PyTorch, scikit-learn, Hugging Face Transformers, PEFT / LoRA, RAG]
+    - label: Programming
+      items: [Python, Java, C/C++]
+    - label: Web & tools
+      items: [Node.js, React, Spring Boot, Git, Docker, PostgreSQL, ChromaDB]
     - label: Spoken
-      items: [English, Chinese (native), German]             # TODO
+      items: [Chinese (native), English, German]

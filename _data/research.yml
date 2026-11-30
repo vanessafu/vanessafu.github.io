@@ -3,26 +3,26 @@
 #  glyph: weave | curve | field | wave | branch | contour   (generative motif)
 #  color: any palette name — blue, sage, olive, mauve, plum, brick, rose, butter, apricot
 # ---------------------------------------------------------------
-- title: Multilingual NLP
+- title: Low-Resource NLP
   glyph: weave
   color: blue
-  text: How meaning travels between languages — and where it gets lost.
-  keywords: [cross-lingual transfer, MT, low-resource]
+  text: Machine translation and LLM fine-tuning where data is scarce and noisy.
+  keywords: [low-resource MT, data curation, LoRA]
 
 - title: Mathematical Reasoning
   glyph: curve
   color: mauve
-  text: Whether models reason, or recognise patterns that look like reasoning.
-  keywords: [LLM reasoning, evaluation, benchmarks]
+  text: Whether reasoning in LLMs transfers across languages — or stays tied to one.
+  keywords: [cross-lingual transfer, multilingual LLMs]
 
-- title: Representation Learning
+- title: Interpretability
   glyph: field
   color: sage
-  text: The geometry of latent spaces, and what it says about what was learned.
-  keywords: [embeddings, probing, interpretability]
+  text: Looking inside the latent space to see how reasoning is encoded.
+  keywords: [Logit Lens, ablation, activation steering]
 
-- title: Audio & ML
+- title: Multimodal Learning
   glyph: wave
   color: rose
-  text: Learning from sound — speech, music, and everything in between.
-  keywords: [audio embeddings, speech]
+  text: Speech and text together — towards depression severity estimation.
+  keywords: [WavLM, ASR, PHQ-8]

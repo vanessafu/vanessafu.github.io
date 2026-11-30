@@ -3,10 +3,9 @@
     {% include section-head.html num=include.num s=include.s %}
 
     <ul class="legend sec-body reveal" aria-label="Legend">
-      <li><svg class="mark t-education" aria-hidden="true"><use href="#orn-leaf-fill"/></svg>Education</li>
-      <li><svg class="mark t-research" aria-hidden="true"><use href="#orn-leaf-fill"/></svg>Research</li>
-      <li><svg class="mark t-industry" aria-hidden="true"><use href="#orn-leaf-fill"/></svg>Industry</li>
-      <li><svg class="mark t-teaching" aria-hidden="true"><use href="#orn-leaf-fill"/></svg>Teaching</li>
+      <li><svg class="mark t-education" aria-hidden="true"><use href="#orn-butterfly"/></svg>Education</li>
+      <li><svg class="mark t-research" aria-hidden="true"><use href="#orn-butterfly"/></svg>Research</li>
+      <li><svg class="mark t-industry" aria-hidden="true"><use href="#orn-butterfly"/></svg>Work</li>
     </ul>
 
     <ol class="tl">
@@ -14,11 +13,11 @@
       <li class="tl-item reveal">
         <p class="tl-date"><span>{{ e.start }}</span>{% if e.end %}<span class="tl-dash">—</span><span>{{ e.end }}</span>{% endif %}</p>
         <div class="tl-body">
-          <svg class="mark t-{{ e.type | default: 'research' }}" aria-hidden="true"><use href="#orn-leaf-fill"/></svg>
+          <svg class="mark t-{{ e.type | default: 'research' }}" aria-hidden="true"><use href="#orn-butterfly"/></svg>
           <h3 class="tl-role">{{ e.role }}</h3>
           <p class="tl-org">
             {%- if e.org_url and e.org_url != "" %}<a href="{{ e.org_url }}" target="_blank" rel="noopener">{{ e.org }}</a>{% else %}{{ e.org }}{% endif -%}
-            {%- if e.location %}<span class="loc"> · {{ e.location }}</span>{% endif -%}
+            {%- if e.location and e.location != "" %}<span class="loc"> · {{ e.location }}</span>{% endif -%}
           </p>
           {%- if e.description %}
           <div class="tl-desc">{{ e.description | markdownify }}</div>

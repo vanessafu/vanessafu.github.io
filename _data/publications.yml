@@ -6,62 +6,18 @@
 #  - color: badge colour (palette name)
 #  - tldr: one-sentence takeaway, always visible
 # ---------------------------------------------------------------
-- title: "Lost in Translation, Found in Reasoning? Cross-lingual Consistency of Mathematical Reasoning in LLMs"   # TODO: sample entry
-  authors: Vanessa Fu, Coauthor One, Coauthor Two
-  venue: Proceedings of EMNLP 2026
-  abbr: EMNLP
-  year: 2026
-  color: mauve
-  note: Main conference
-  tldr: Models that solve a problem in English often reach the same answer in other languages through different — and less faithful — reasoning.
-  links:
-    - label: PDF
-      url: "#"
-    - label: arXiv
-      url: "#"
-    - label: Code
-      url: "#"
-  abstract: >-
-    Large language models solve grade-school math reliably in English, but does
-    that ability survive translation? We introduce a parallel benchmark across
-    twelve languages and show that accuracy and step-level consistency diverge
-    sharply for low-resource languages, even when final answers agree.
-  bibtex: |
-    @inproceedings{fu2026lost,
-      title     = {Lost in Translation, Found in Reasoning?},
-      author    = {Fu, Vanessa and One, Coauthor and Two, Coauthor},
-      booktitle = {Proceedings of EMNLP},
-      year      = {2026}
-    }
-
-- title: "A Simple Recipe for Robust Low-Resource Translation"   # TODO: sample entry
-  authors: Coauthor One, Vanessa Fu, Coauthor Three
-  venue: Proceedings of the Eleventh Conference on Machine Translation (WMT 2026)
+- title: "Zolint at WMT 2026: A Multitask LLM Submission for the Low-Resource Ukrainian Track"
+  authors: Zitong Fu, et al.                   # TODO: full author list, exactly as in the paper
+  venue: Proceedings of the Eleventh Conference on Machine Translation (WMT 2026), co-located with EMNLP
   abbr: WMT
   year: 2026
   color: blue
   note: Shared task
-  tldr: Back-translation plus careful data filtering beats larger models for low-resource pairs.
+  tldr: A multi-stage data-curation pipeline plus multi-task fine-tuning of a small Qwen model to tackle data scarcity and noise in low-resource Ukrainian.
   links:
     - label: PDF
-      url: "#"
-    - label: Code
-      url: "#"
-  bibtex: |
-    @inproceedings{one2026simple,
-      title     = {A Simple Recipe for Robust Low-Resource Translation},
-      author    = {One, Coauthor and Fu, Vanessa and Three, Coauthor},
-      booktitle = {Proceedings of WMT},
-      year      = {2026}
-    }
-
-- title: "Probing Numerical Structure in Multilingual Embeddings"   # TODO: sample entry
-  authors: Vanessa Fu, Coauthor Two
-  venue: Workshop on Representation Learning for NLP
-  abbr: Workshop
-  year: 2025
-  color: olive
-  tldr: Number magnitude is linearly decodable from multilingual embeddings — but not equally well in every language.
-  links:
-    - label: PDF
-      url: "#"
+      url: https://www2.statmt.org/wmt26/pdf/2026.wmt-1.212.pdf
+  # abstract: >-
+  #   paste the abstract here to show an "Abstract" toggle
+  # bibtex: |
+  #   paste the BibTeX here to show a "BibTeX" toggle
