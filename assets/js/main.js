@@ -197,6 +197,217 @@
   }
 
   /* ---------------------------------------------------------------
+     Flow: a domain-warped colour field (WebGL) — water, diffused
+     light and drifting thought. The cursor gently stirs it.
+     --------------------------------------------------------------- */
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  // Colour pools: base, then six pools anchored around the frame
+  //  [top-left, right, bottom, accent near centre-right, accent lower-left, centre glow]
+  const PALETTES = {
+    light: ['#E9EAE2', '#9FB298', '#B79DB2', '#8EA2B5', '#D9A3B0', '#E7DB9C', '#DCD0E2'],
+    dark:  ['#2C2331', '#7A3A39', '#4D6478', '#6E5873', '#B57F90', '#A9786A', '#5A4462'],
+  };
+
+  const VERT = `attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}`;
+  const FRAG = `
+precision highp float;
+varying vec2 v;
+uniform vec2 u_res; uniform float u_time; uniform vec2 u_mouse; uniform float u_mstr; uniform float u_light;
+uniform vec3 u_c[7];
+float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x), mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x), u.y); }
+float fbm(vec2 p){ float s=0., a=.5; mat2 m=mat2(1.6,1.2,-1.2,1.6);
+  for(int i=0;i<5;i++){ s+=a*noise(p); p=m*p+3.1; a*=.5; } return s; }
+// a soft colour pool centred at c (radius r) — distance measured in screen-ish units
+float pool(vec2 w, vec2 c, float r, float asp){ vec2 d=(w-c)*vec2(asp*.62,1.); return smoothstep(r,0.,length(d)); }
+void main(){
+  float asp=u_res.x/u_res.y;
+  float t=u_time*.05;
+  vec2 k=vec2(asp,1.)*1.1;
+  vec2 p=v*k, mp=u_mouse*k;
+  // the cursor stirs the water: a soft swirl around it
+  vec2 d=(v-u_mouse)*vec2(asp,1.);
+  float md=exp(-dot(d,d)*6.)*u_mstr;
+  float an=md*2.2; mat2 rot=mat2(cos(an),-sin(an),sin(an),cos(an));
+  p=mp+rot*(p-mp);
+  // domain-warped flow field
+  vec2 q=vec2(fbm(p+vec2(0.,t)), fbm(p+vec2(5.2,1.3)-t*.8));
+  vec2 r=vec2(fbm(p+2.6*q+vec2(1.7,9.2)+t*.5), fbm(p+2.6*q+vec2(8.3,2.8)-t*.4));
+  float f=fbm(p+3.*r);
+  // the flow displaces where we sample the colour pools -> liquid, rippling mesh gradient
+  vec2 w=v+(q-.5)*.42+(r-.5)*.3;
+  vec3 col=u_c[0];
+  col=mix(col,u_c[1],pool(w,vec2(.08,.92)+.05*vec2(sin(t*1.3),cos(t*1.1)),.95,asp));
+  col=mix(col,u_c[2],pool(w,vec2(.95,.62)+.06*vec2(cos(t*.9),sin(t*1.2)),.85,asp)*.9);
+  col=mix(col,u_c[3],pool(w,vec2(.5,-.08)+.07*vec2(sin(t*.7),0.),.7,asp)*.75);
+  col=mix(col,u_c[6],pool(w,vec2(.48,.62)+.05*vec2(cos(t),sin(t*.8)),.55,asp)*.6);
+  col=mix(col,u_c[4],pool(w,vec2(.74,.34)+.06*vec2(sin(t*1.4),cos(t)),.38,asp)*.62);
+  col=mix(col,u_c[5],pool(w,vec2(.2,.2)+.05*vec2(cos(t*1.2),sin(t*.9)),.36,asp)*.62);
+  // tonal mist from the flow itself
+  col*=.94+.12*f;
+  // faint wet light: thin contour threads drifting with the water
+  float th=smoothstep(.022,0.,abs(fract(f*4.-t*.9)-.5)-.0)*smoothstep(.4,.7,f);
+  vec3 lite=mix(u_c[4],vec3(1.,.995,.98),u_light);
+  col=mix(col,lite,th*mix(.10,.14,u_light));
+  col=mix(col,lite,md*.12);
+  // analog grain, flickering at ~12fps like film
+  col+=(hash(floor(gl_FragCoord.xy)+fract(floor(u_time*12.)*.618)*91.7)-.5)*mix(.065,.055,u_light);
+  gl_FragColor=vec4(col,1.);
+}`;
+
+  function initFlow(canvas) {
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'low-power' });
+    if (!gl) return;
+    const sh = (type, src) => {
+      const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+    };
+    const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
+    if (!vs || !fs) return;
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'a');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    const U = (n) => gl.getUniformLocation(prog, n);
+    const uRes = U('u_res'), uTime = U('u_time'), uMouse = U('u_mouse'), uMstr = U('u_mstr');
+    const mode = canvas.dataset.flow === 'dark' ? 'dark' : 'light';
+    gl.uniform1f(U('u_light'), mode === 'light' ? 1 : 0);
+    gl.uniform3fv(U('u_c'), new Float32Array(PALETTES[mode].flatMap(hex)));
+
+    // render at reduced resolution: softer, cheaper, and the grain reads as film
+    const SCALE = 0.5;
+    const resize = () => {
+      const w = Math.max(2, Math.round(canvas.clientWidth * SCALE));
+      const h = Math.max(2, Math.round(canvas.clientHeight * SCALE));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w; canvas.height = h;
+        gl.viewport(0, 0, w, h);
+        gl.uniform2f(uRes, w, h);
+      }
+    };
+
+    const host = canvas.closest('section');
+    const mouse = { x: 0.7, y: 0.5, tx: 0.7, ty: 0.5, s: 0, ts: 0 };
+    host.addEventListener('pointermove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      mouse.tx = (e.clientX - r.left) / r.width;
+      mouse.ty = 1 - (e.clientY - r.top) / r.height;
+      mouse.ts = 1;
+    }, { passive: true });
+    host.addEventListener('pointerleave', () => { mouse.ts = 0; });
+
+    const t0 = Math.random() * 200;
+    const draw = (now) => {
+      resize();
+      mouse.x += (mouse.tx - mouse.x) * 0.035;
+      mouse.y += (mouse.ty - mouse.y) * 0.035;
+      mouse.s += (mouse.ts - mouse.s) * 0.02;
+      gl.uniform1f(uTime, t0 + now / 1000);
+      gl.uniform2f(uMouse, mouse.x, mouse.y);
+      gl.uniform1f(uMstr, mouse.s);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+
+    draw(0);
+    canvas.classList.add('is-live');
+    if (reduceMotion) return;
+
+    let visible = false, raf = 0;
+    const loop = (now) => { draw(now); raf = requestAnimationFrame(loop); };
+    const update = () => {
+      const run = visible && !document.hidden;
+      if (run && !raf) raf = requestAnimationFrame(loop);
+      if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
+    };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(host);
+    document.addEventListener('visibilitychange', update);
+  }
+
+  document.querySelectorAll('canvas[data-flow]').forEach(initFlow);
+
+  /* ---------------------------------------------------------------
+     Soft-focus botanical silhouettes (hero background)
+     --------------------------------------------------------------- */
+  function silhouettes(svg) {
+    const R = mulberry32(20261130);
+    const defs = svgEl('defs', {}, svg);
+    [6, 10, 16].forEach((b) => {
+      const fl = svgEl('filter', { id: `sil-${b}`, x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
+      svgEl('feGaussianBlur', { stdDeviation: b }, fl);
+    });
+
+    const leaf = (g, x, y, ang, len, wid, color) => {
+      svgEl('path', {
+        d: `M0 0Q${f(len * 0.45)} ${f(-wid)} ${f(len)} 0Q${f(len * 0.5)} ${f(wid * 0.8)} 0 0Z`,
+        fill: color, transform: `translate(${f(x)} ${f(y)}) rotate(${f(ang)})`,
+      }, g);
+    };
+    const flower = (g, x, y, r, color) => {
+      const n = 5 + Math.floor(R() * 2), rot = R() * 360;
+      for (let i = 0; i < n; i++) {
+        svgEl('ellipse', {
+          cx: 0, cy: f(-r * 0.6), rx: f(r * 0.32), ry: f(r * 0.62), fill: color,
+          transform: `translate(${f(x)} ${f(y)}) rotate(${f(rot + (i * 360) / n)})`,
+        }, g);
+      }
+    };
+
+    // x, height, lean, blur, opacity, stem colour, flower colour, sway seconds
+    const plants = [
+      [90,   560, 0.16,  10, 0.30, '#67516E', '#8E7A9E', 17],
+      [-40,  440, 0.28,  16, 0.32, '#5F6B4E', '#A58B9E', 21],
+      [1330, 720, -0.14, 16, 0.36, '#67516E', '#7F93AA', 19],
+      [1150, 380, 0.1,   6,  0.22, '#5F6B4E', '#C68F9C', 14],
+      [700,  260, -0.2,  10, 0.16, '#4E5F72', '#9DB2C6', 23],
+    ];
+    const BASE = 900;
+    plants.forEach(([x, h, lean, blur, op, stemC, flowerC, sway]) => {
+      const g = svgEl('g', { class: 'plant', filter: `url(#sil-${blur})`, opacity: op }, svg);
+      g.style.setProperty('--sway', `${sway}s`);
+      g.style.animationDelay = `${-R() * sway}s`;
+      const topX = x + lean * h, topY = BASE - h;
+      const c1x = x + (R() - 0.5) * 60, c1y = BASE - h * 0.4;
+      const pt = (t) => {   // point on the stem's quadratic curve
+        const u = 1 - t;
+        return [u * u * x + 2 * u * t * c1x + t * t * topX, u * u * BASE + 2 * u * t * c1y + t * t * topY];
+      };
+      svgEl('path', {
+        d: `M${x} ${BASE}Q${f(c1x)} ${f(c1y)} ${f(topX)} ${f(topY)}`,
+        fill: 'none', stroke: stemC, 'stroke-width': f(4 + R() * 4), 'stroke-linecap': 'round',
+      }, g);
+      // long, iris-like leaves near the base
+      for (let i = 0; i < 4; i++) {
+        const [lx, ly] = pt(0.05 + R() * 0.35);
+        const side = i % 2 ? 1 : -1;
+        leaf(g, lx, ly, -90 + side * (18 + R() * 30), h * (0.28 + R() * 0.22), 14 + R() * 12, stemC);
+      }
+      // flowering side-stems in the upper half
+      const branches = 3 + Math.floor(R() * 4);
+      for (let i = 0; i < branches; i++) {
+        const [bx, by] = pt(0.45 + R() * 0.5);
+        const a = (-90 + (R() - 0.5) * 140) * Math.PI / 180;
+        const L = 50 + R() * 110;
+        const ex = bx + Math.cos(a) * L, ey = by + Math.sin(a) * L;
+        svgEl('path', {
+          d: `M${f(bx)} ${f(by)}Q${f((bx + ex) / 2 + (R() - 0.5) * 30)} ${f((by + ey) / 2 - 20)} ${f(ex)} ${f(ey)}`,
+          fill: 'none', stroke: stemC, 'stroke-width': 2.5, 'stroke-linecap': 'round',
+        }, g);
+        flower(g, ex, ey, 18 + R() * 22, flowerC);
+      }
+      flower(g, topX, topY, 26 + R() * 18, flowerC);
+    });
+  }
+  document.querySelectorAll('[data-silhouettes]').forEach(silhouettes);
+
+  /* ---------------------------------------------------------------
      Generative glyphs — tiny computational drawings per card.
      --------------------------------------------------------------- */
   const GLYPHS = {

@@ -1,13 +1,18 @@
 {%- assign p = site.data.profile -%}
-<section class="hero" aria-label="Introduction">
+<section class="hero" aria-label="Introduction" data-hero>
   <div class="atmos" aria-hidden="true">
+    <!-- CSS fallback (no WebGL / reduced data): slow drifting colour fields -->
     <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
     <span class="blob b4"></span><span class="blob b5"></span>
+    <!-- WebGL: domain-warped colour flow — water, light, drifting thought -->
+    <canvas class="flow" data-flow="light"></canvas>
+    <!-- soft-focus botanical silhouettes, as if behind wet frosted glass -->
+    <svg class="silhouettes" data-silhouettes viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice"></svg>
   </div>
 
   <div class="hero-inner">
     <div class="hero-text">
-      <p class="kicker">{{ p.job_title }}</p>
+      <p class="kicker"><svg class="orn" aria-hidden="true"><use href="#orn-sprig"/></svg>{{ p.job_title }}</p>
       <h1 class="name">{{ p.first_name }} <em>{{ p.last_name }}</em></h1>
       <p class="tagline">{{ p.tagline }}</p>
 
@@ -27,4 +32,8 @@
       </figcaption>
     </figure>
   </div>
+
+  <a class="scroll-cue" href="#{{ p.sections[0].id }}" aria-label="Scroll to content">
+    <svg class="orn" aria-hidden="true"><use href="#orn-leaf"/></svg><span>scroll</span>
+  </a>
 </section>

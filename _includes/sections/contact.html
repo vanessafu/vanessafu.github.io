@@ -2,9 +2,17 @@
 <section id="contact" class="contact" data-section>
   <div class="atmos atmos-dark" aria-hidden="true">
     <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+    <canvas class="flow" data-flow="dark"></canvas>
   </div>
+
+  <div class="swallows" aria-hidden="true">
+    <svg class="orn s1"><use href="#orn-swallow"/></svg>
+    <svg class="orn s2"><use href="#orn-swallow"/></svg>
+    <svg class="orn s3"><use href="#orn-swallow"/></svg>
+  </div>
+
   <div class="contact-inner">
-    <p class="kicker">{{ include.num }} — {{ include.s.title }}</p>
+    <p class="kicker"><svg class="orn" aria-hidden="true"><use href="#orn-{{ include.s.icon | default: 'swallow' }}"/></svg>{{ include.num }} — {{ include.s.title }}</p>
     <h2 class="reveal">Open to research collaborations and <em>interesting ideas.</em></h2>
     {%- if p.email and p.email != "" %}
     <a class="email reveal" href="mailto:{{ p.email }}">{{ p.email }}</a>
@@ -13,6 +21,9 @@
 
     <footer class="footer">
       <span>© {{ site.time | date: "%Y" }} {{ p.name }}</span>
+      <span class="footer-orn" aria-hidden="true">
+        <svg class="orn"><use href="#orn-stitch"/></svg><svg class="orn"><use href="#orn-bloom"/></svg><svg class="orn"><use href="#orn-stitch"/></svg>
+      </span>
       <span>Last updated {{ site.time | date: "%b %Y" }}</span>
       <a href="#top">Back to top ↑</a>
     </footer>

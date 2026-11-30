@@ -1,7 +1,11 @@
-<header class="section-head reveal">
-  <span class="sec-num">{{ include.num }}</span>
-  <h2>{{ include.title }}</h2>
-  {%- if include.note and include.note != "" %}
-  <p class="sec-note">{{ include.note }}</p>
+<header class="section-head reveal" style="--tint: var(--{{ include.s.tint | default: 'sage' }})">
+  <span class="sec-num">
+    {%- if include.s.icon %}<svg class="orn sec-orn" aria-hidden="true"><use href="#orn-{{ include.s.icon }}"/></svg>{% endif -%}
+    {{ include.num }}
+  </span>
+  <h2>{{ include.s.title }}</h2>
+  {%- if include.s.note and include.s.note != "" %}
+  <p class="sec-note">{{ include.s.note }}</p>
   {%- endif %}
+  <svg class="ghost" aria-hidden="true"><use href="#orn-bloom-solid"/></svg>
 </header>

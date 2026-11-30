@@ -19,25 +19,38 @@ email: hello@example.com          # TODO: your email
 cv: ""                            # e.g. /assets/pdf/cv.pdf — leave "" to hide the CV link
 
 # ---- Sections: reorder, rename or delete lines to change the page ----
+# icon: leaf | sprig | bloom | spiral | apple | swallow   (small hand-drawn ornament)
+# tint: palette colour of the soft wash behind the section
 sections:
   - id: about
     title: About
     note: Who I am, briefly
+    icon: leaf
+    tint: sage
   - id: experience
     title: Experience
     note: Education, research & work
+    icon: spiral
+    tint: mauve
   - id: research
     title: Research
     note: Themes & publications
+    icon: apple
+    tint: blue
   - id: projects
     title: Projects
     note: Things I've built
+    icon: sprig
+    tint: rose
   - id: interests
     title: Interests
     note: In and out of the lab
+    icon: bloom
+    tint: butter
   - id: contact
     title: Contact
     note: ""
+    icon: swallow
 
 # ---- About ----
 about:

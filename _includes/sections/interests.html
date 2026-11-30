@@ -1,7 +1,7 @@
 {%- assign i = site.data.interests -%}
 <section id="interests" class="section" data-section>
   <div class="wrap">
-    {% include section-head.html num=include.num title=include.s.title note=include.s.note %}
+    {% include section-head.html num=include.num s=include.s %}
 
     <div class="interests sec-body">
       {%- if i.research %}

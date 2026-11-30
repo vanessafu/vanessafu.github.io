@@ -2,7 +2,7 @@
 {%- capture me_html %}<span class="me">{{ me }}</span>{% endcapture -%}
 <section id="research" class="section" data-section>
   <div class="wrap">
-    {% include section-head.html num=include.num title=include.s.title note=include.s.note %}
+    {% include section-head.html num=include.num s=include.s %}
 
     {%- if site.data.research %}
     <ul class="themes">

@@ -1,6 +1,6 @@
 {%- assign p = site.data.profile -%}
 <header class="nav" data-nav>
-  <a class="brand" href="#top" aria-label="{{ p.name }} — back to top">{{ p.monogram | default: p.name }}</a>
+  <a class="brand" href="#top" aria-label="{{ p.name }} — back to top"><svg class="orn" aria-hidden="true"><use href="#orn-bloom"/></svg>{{ p.monogram | default: p.name }}</a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Index</button>
   <ul class="nav-links" id="nav-links">
     {%- for s in p.sections %}
