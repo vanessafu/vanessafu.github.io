@@ -6,7 +6,7 @@
 name: Zitong Fu
 first_name: Zitong
 last_name: Fu
-monogram: Z.F.
+monogram: Zitong
 job_title: Informatics @ TUM · Undergraduate
 
 # Exactly as it appears in author lists — it gets highlighted in Publications.
@@ -15,7 +15,6 @@ author_name: Zitong Fu
 tagline: Looking beyond the observable, searching for patterns that generalize.
 roles: [Multilingual NLP, LLMs, Applied AI]
 location: Munich, Germany
-current: B.Sc. thesis on multilingual mathematical reasoning · TUM   # shown as "Now" in the hero
 email: zitongfu12@gmail.com
 cv: /assets/pdf/Zitong_Fu_CV.pdf                         # e.g. /assets/pdf/cv.pdf — leave "" to hide the CV link
 
@@ -56,7 +55,7 @@ sections:
 # ---- About ----
 about:
   lede: >-
-    I’m fascinated by the underlying structures that connect seemingly disparate phenomena. Through mathematics and machine learning, I explore how knowledge is represented, transferred, and generalized across languages and modalities. Beyond research, I build end-to-end systems, from model development and experimentation to full-stack applications.
+    Believe the underlying structures can connect seemingly disparate phenomena. Through numbers, I explore how knowledge is represented, transferred, and generalized across languages and modalities. Beyond research, I also build end-to-end systems.
   body:
     - >-
       I'm a Computer Science (Informatik) undergraduate at the **Technical University
