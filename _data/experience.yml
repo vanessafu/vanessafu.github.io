@@ -1,0 +1,50 @@
+# ---------------------------------------------------------------
+#  Experience timeline (newest first).
+#  type: education | research | industry | teaching  → sets the leaf colour
+#  description: Markdown (a "- " list works well)
+# ---------------------------------------------------------------
+- start: 2025
+  end: Present
+  role: Research Assistant                                   # TODO
+  org: Your Lab / Research Group
+  org_url: ""
+  location: Munich, Germany
+  type: research
+  description: |
+    - Multilingual evaluation of mathematical reasoning in large language models.
+    - Probing how numerical and logical structure is represented across languages.
+  tags: [Multilingual NLP, LLM Evaluation, PyTorch]
+
+- start: 2024
+  end: 2025
+  role: Machine Learning Intern                              # TODO
+  org: Company Name
+  org_url: ""
+  location: Munich, Germany
+  type: industry
+  description: |
+    - Built and evaluated audio representation models for downstream classification.
+    - Shipped a data pipeline that cut experiment turnaround from days to hours.
+  tags: [Audio ML, Representation Learning]
+
+- start: 2023
+  end: 2024
+  role: Teaching Assistant — Introduction to Machine Learning   # TODO
+  org: Technical University of Munich
+  org_url: https://www.tum.de
+  location: Munich, Germany
+  type: teaching
+  description: |
+    Led weekly tutorials and designed programming exercises for 200+ students.
+  tags: [Teaching]
+
+- start: 2020
+  end: 2023
+  role: B.Sc. Informatics
+  org: Technical University of Munich
+  org_url: https://www.tum.de
+  location: Munich, Germany
+  type: education
+  description: |
+    Thesis on cross-lingual transfer in pretrained language models.
+  tags: [Machine Learning, NLP, Mathematics]

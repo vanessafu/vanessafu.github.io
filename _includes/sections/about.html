@@ -1,0 +1,36 @@
+{%- assign p = site.data.profile -%}
+<section id="about" class="section" data-section>
+  <div class="wrap">
+    {% include section-head.html num=include.num title=include.s.title note=include.s.note %}
+
+    <div class="about sec-body">
+      <div class="about-main reveal">
+        <p class="lede">{{ p.about.lede | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+        <div class="prose">
+          {%- for para in p.about.body %}
+          {{ para | markdownify }}
+          {%- endfor %}
+        </div>
+      </div>
+
+      <aside class="about-side reveal">
+        <dl class="glance">
+          {%- for g in p.glance %}
+          <dt>{{ g.label }}</dt><dd>{{ g.value }}</dd>
+          {%- endfor %}
+        </dl>
+
+        {%- if site.data.news and site.data.news.size > 0 %}
+        <div class="news">
+          <h3 class="mini-head">Recent</h3>
+          <ul>
+            {%- for n in site.data.news limit: 5 %}
+            <li><time>{{ n.date }}</time><div>{{ n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endif %}
+      </aside>
+    </div>
+  </div>
+</section>

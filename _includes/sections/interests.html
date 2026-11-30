@@ -1,0 +1,37 @@
+{%- assign i = site.data.interests -%}
+<section id="interests" class="section" data-section>
+  <div class="wrap">
+    {% include section-head.html num=include.num title=include.s.title note=include.s.note %}
+
+    <div class="interests sec-body">
+      {%- if i.research %}
+      <div class="reveal">
+        <h3 class="mini-head">In research</h3>
+        <ol class="ri">
+          {%- for r in i.research %}
+          <li><div><h4>{{ r.title }}</h4><p>{{ r.text }}</p></div></li>
+          {%- endfor %}
+        </ol>
+      </div>
+      {%- endif %}
+
+      {%- if i.beyond %}
+      <div class="reveal">
+        <h3 class="mini-head">Beyond it</h3>
+        <ul class="beyond">
+          {%- for b in i.beyond %}
+          <li class="card" style="--c: var(--{{ b.color | default: 'sage' }})">
+            <svg viewBox="0 0 200 150" data-glyph="{{ b.glyph | default: 'branch' }}" data-seed="{{ forloop.index | times: 53 }}" aria-hidden="true"></svg>
+            <span class="no">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+            <div>
+              <h4>{{ b.title }}</h4>
+              <p>{{ b.text }}</p>
+            </div>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+</section>

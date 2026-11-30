@@ -1,0 +1,14 @@
+# ---------------------------------------------------------------
+#  Social & academic links — shown in the hero and in Contact.
+#  Delete any entry you don't use; order here = order on the page.
+# ---------------------------------------------------------------
+- label: GitHub
+  url: https://github.com/vanessafu
+- label: Scholar
+  url: https://scholar.google.com/citations?user=YOUR_ID      # TODO
+- label: LinkedIn
+  url: https://www.linkedin.com/in/YOUR_HANDLE                # TODO
+- label: Hugging Face
+  url: https://huggingface.co/YOUR_HANDLE                     # TODO
+- label: X
+  url: https://x.com/YOUR_HANDLE                              # TODO

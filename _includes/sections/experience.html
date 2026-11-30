@@ -1,0 +1,34 @@
+<section id="experience" class="section" data-section>
+  <div class="wrap">
+    {% include section-head.html num=include.num title=include.s.title note=include.s.note %}
+
+    <ul class="legend sec-body reveal" aria-label="Legend">
+      <li><span class="leaf t-education"></span>Education</li>
+      <li><span class="leaf t-research"></span>Research</li>
+      <li><span class="leaf t-industry"></span>Industry</li>
+      <li><span class="leaf t-teaching"></span>Teaching</li>
+    </ul>
+
+    <ol class="tl">
+      {%- for e in site.data.experience %}
+      <li class="tl-item reveal">
+        <p class="tl-date"><span>{{ e.start }}</span>{% if e.end %}<span class="tl-dash">—</span><span>{{ e.end }}</span>{% endif %}</p>
+        <div class="tl-body">
+          <span class="leaf t-{{ e.type | default: 'research' }}" aria-hidden="true"></span>
+          <h3 class="tl-role">{{ e.role }}</h3>
+          <p class="tl-org">
+            {%- if e.org_url and e.org_url != "" %}<a href="{{ e.org_url }}" target="_blank" rel="noopener">{{ e.org }}</a>{% else %}{{ e.org }}{% endif -%}
+            {%- if e.location %}<span class="loc"> · {{ e.location }}</span>{% endif -%}
+          </p>
+          {%- if e.description %}
+          <div class="tl-desc">{{ e.description | markdownify }}</div>
+          {%- endif %}
+          {%- if e.tags %}
+          <ul class="tags">{% for t in e.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>
+          {%- endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>

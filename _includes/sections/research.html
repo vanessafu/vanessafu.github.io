@@ -1,0 +1,69 @@
+{%- assign me = site.data.profile.author_name -%}
+{%- capture me_html %}<span class="me">{{ me }}</span>{% endcapture -%}
+<section id="research" class="section" data-section>
+  <div class="wrap">
+    {% include section-head.html num=include.num title=include.s.title note=include.s.note %}
+
+    {%- if site.data.research %}
+    <ul class="themes">
+      {%- for t in site.data.research %}
+      <li class="theme reveal" style="--c: var(--{{ t.color | default: 'sage' }})">
+        <div class="theme-plate">
+          <svg viewBox="0 0 200 150" data-glyph="{{ t.glyph | default: 'branch' }}" data-seed="{{ forloop.index | times: 37 }}" aria-hidden="true"></svg>
+        </div>
+        <h3>{{ t.title }}</h3>
+        <p>{{ t.text }}</p>
+        {%- if t.keywords %}
+        <p class="kw">{{ t.keywords | join: " · " }}</p>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+
+    <div class="sub-head reveal">
+      <h3>Publications</h3>
+      {%- assign scholar = site.data.socials | where: "label", "Scholar" | first %}
+      {%- if scholar %}
+      <a class="sub-link" href="{{ scholar.url }}" target="_blank" rel="noopener">Full list on Google Scholar ↗</a>
+      {%- endif %}
+    </div>
+
+    <ol class="pubs">
+      {%- for pub in site.data.publications %}
+      {%- assign pid = forloop.index %}
+      <li class="pub reveal" style="--c: var(--{{ pub.color | default: 'mauve' }})">
+        <div class="pub-badge">
+          <span class="abbr">{{ pub.abbr }}</span>
+          <span class="yr">{{ pub.year }}</span>
+        </div>
+        <div class="pub-main">
+          <h4 class="pub-title">{{ pub.title }}</h4>
+          <p class="pub-authors">{{ pub.authors | replace: me, me_html }}</p>
+          <p class="pub-venue"><em>{{ pub.venue }}</em>{% if pub.note %}<span class="pub-note">{{ pub.note }}</span>{% endif %}</p>
+          <div class="pub-links">
+            {%- if pub.abstract %}
+            <button class="chip" type="button" data-toggle="abs-{{ pid }}" aria-expanded="false" aria-controls="abs-{{ pid }}">Abstract</button>
+            {%- endif %}
+            {%- if pub.bibtex %}
+            <button class="chip" type="button" data-toggle="bib-{{ pid }}" aria-expanded="false" aria-controls="bib-{{ pid }}">BibTeX</button>
+            {%- endif %}
+            {%- for l in pub.links %}
+            <a class="chip" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>
+            {%- endfor %}
+          </div>
+          {%- if pub.abstract %}
+          <div class="drawer" id="abs-{{ pid }}" hidden><p>{{ pub.abstract }}</p></div>
+          {%- endif %}
+          {%- if pub.bibtex %}
+          <div class="drawer bib" id="bib-{{ pid }}" hidden>
+            <pre><code id="bibcode-{{ pid }}">{{ pub.bibtex | strip | xml_escape }}</code></pre>
+            <button class="copy" type="button" data-copy="bibcode-{{ pid }}">Copy</button>
+          </div>
+          {%- endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>

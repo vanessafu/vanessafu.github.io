@@ -1,0 +1,68 @@
+# ---------------------------------------------------------------
+#  Profile — the hero, the About section and the page metadata.
+#  Text fields accept Markdown (links, *italics*, **bold**).
+# ---------------------------------------------------------------
+
+name: Vanessa Fu
+first_name: Vanessa
+last_name: Fu
+monogram: V.F.
+job_title: Computer Science & AI Researcher
+
+# Exactly as it appears in author lists — it gets highlighted in Publications.
+author_name: Vanessa Fu
+
+tagline: Exploring intelligence, language, and the representations that connect them.
+roles: [Computer Science, AI Research, Machine Learning]
+location: Munich, Germany
+email: hello@example.com          # TODO: your email
+cv: ""                            # e.g. /assets/pdf/cv.pdf — leave "" to hide the CV link
+
+# ---- Sections: reorder, rename or delete lines to change the page ----
+sections:
+  - id: about
+    title: About
+    note: Who I am, briefly
+  - id: experience
+    title: Experience
+    note: Education, research & work
+  - id: research
+    title: Research
+    note: Themes & publications
+  - id: projects
+    title: Projects
+    note: Things I've built
+  - id: interests
+    title: Interests
+    note: In and out of the lab
+  - id: contact
+    title: Contact
+    note: ""
+
+# ---- About ----
+about:
+  lede: >-
+    I study how language models *represent* meaning across languages —
+    and how those representations support, or quietly undermine, reasoning.
+  body:
+    - >-
+      I'm a computer science researcher based in Munich. My work sits between
+      **multilingual NLP**, **mathematical reasoning** and **representation learning**:
+      I'm interested in what models actually learn, how that knowledge transfers
+      between languages, and how we can measure it honestly.
+    - >-
+      Before research, I trained in Informatics at the Technical University of Munich.
+      Outside of work I look at plants, take film photographs, and think a lot about
+      how structure grows out of simple rules — in nature and in networks.
+
+glance:
+  - label: Currently
+    value: Research on multilingual reasoning   # TODO
+  - label: Based in
+    value: Munich, Germany
+  - label: Focus
+    value: NLP · Reasoning · Representations
+  - label: Languages
+    value: English, Chinese, German             # TODO
+  - label: Open to
+    value: Research collaborations, PhD / RA positions

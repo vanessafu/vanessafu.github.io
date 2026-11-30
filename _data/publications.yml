@@ -1,0 +1,63 @@
+# ---------------------------------------------------------------
+#  Publications (newest first).
+#  - Your name (profile.yml → author_name) is highlighted automatically.
+#  - links: any list of {label, url}  e.g. PDF, arXiv, Code, Slides, Poster
+#  - abstract / bibtex are optional; they become toggles.
+#  - color: badge colour (palette name)
+# ---------------------------------------------------------------
+- title: "Lost in Translation, Found in Reasoning? Cross-lingual Consistency of Mathematical Reasoning in LLMs"   # TODO: sample entry
+  authors: Vanessa Fu, Coauthor One, Coauthor Two
+  venue: Proceedings of EMNLP 2026
+  abbr: EMNLP
+  year: 2026
+  color: mauve
+  note: Main conference
+  links:
+    - label: PDF
+      url: "#"
+    - label: arXiv
+      url: "#"
+    - label: Code
+      url: "#"
+  abstract: >-
+    Large language models solve grade-school math reliably in English, but does
+    that ability survive translation? We introduce a parallel benchmark across
+    twelve languages and show that accuracy and step-level consistency diverge
+    sharply for low-resource languages, even when final answers agree.
+  bibtex: |
+    @inproceedings{fu2026lost,
+      title     = {Lost in Translation, Found in Reasoning?},
+      author    = {Fu, Vanessa and One, Coauthor and Two, Coauthor},
+      booktitle = {Proceedings of EMNLP},
+      year      = {2026}
+    }
+
+- title: "A Simple Recipe for Robust Low-Resource Translation"   # TODO: sample entry
+  authors: Coauthor One, Vanessa Fu, Coauthor Three
+  venue: Proceedings of the Eleventh Conference on Machine Translation (WMT 2026)
+  abbr: WMT
+  year: 2026
+  color: blue
+  note: Shared task
+  links:
+    - label: PDF
+      url: "#"
+    - label: Code
+      url: "#"
+  bibtex: |
+    @inproceedings{one2026simple,
+      title     = {A Simple Recipe for Robust Low-Resource Translation},
+      author    = {One, Coauthor and Fu, Vanessa and Three, Coauthor},
+      booktitle = {Proceedings of WMT},
+      year      = {2026}
+    }
+
+- title: "Probing Numerical Structure in Multilingual Embeddings"   # TODO: sample entry
+  authors: Vanessa Fu, Coauthor Two
+  venue: Workshop on Representation Learning for NLP
+  abbr: Workshop
+  year: 2025
+  color: olive
+  links:
+    - label: PDF
+      url: "#"

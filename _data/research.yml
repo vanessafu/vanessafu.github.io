@@ -1,0 +1,28 @@
+# ---------------------------------------------------------------
+#  Research themes — the four cards above the publication list.
+#  glyph: weave | curve | field | wave | branch | contour   (generative motif)
+#  color: any palette name — blue, sage, olive, mauve, plum, brick, rose, butter, apricot
+# ---------------------------------------------------------------
+- title: Multilingual NLP
+  glyph: weave
+  color: blue
+  text: How meaning travels between languages — and where it gets lost.
+  keywords: [cross-lingual transfer, MT, low-resource]
+
+- title: Mathematical Reasoning
+  glyph: curve
+  color: mauve
+  text: Whether models reason, or recognise patterns that look like reasoning.
+  keywords: [LLM reasoning, evaluation, benchmarks]
+
+- title: Representation Learning
+  glyph: field
+  color: sage
+  text: The geometry of latent spaces, and what it says about what was learned.
+  keywords: [embeddings, probing, interpretability]
+
+- title: Audio & ML
+  glyph: wave
+  color: rose
+  text: Learning from sound — speech, music, and everything in between.
+  keywords: [audio embeddings, speech]

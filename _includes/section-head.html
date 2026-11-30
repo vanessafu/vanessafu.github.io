@@ -1,0 +1,7 @@
+<header class="section-head reveal">
+  <span class="sec-num">{{ include.num }}</span>
+  <h2>{{ include.title }}</h2>
+  {%- if include.note and include.note != "" %}
+  <p class="sec-note">{{ include.note }}</p>
+  {%- endif %}
+</header>

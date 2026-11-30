@@ -1,0 +1,12 @@
+{%- assign p = site.data.profile -%}
+<ul class="socials" aria-label="Links">
+  {%- if p.email and p.email != "" %}
+  <li><a class="social" href="mailto:{{ p.email }}">Email<span class="arr" aria-hidden="true">↗</span></a></li>
+  {%- endif %}
+  {%- for l in site.data.socials %}{% if l.url and l.url != "" %}
+  <li><a class="social" href="{{ l.url }}" target="_blank" rel="noopener me">{{ l.label }}<span class="arr" aria-hidden="true">↗</span></a></li>
+  {%- endif %}{% endfor %}
+  {%- if p.cv and p.cv != "" %}
+  <li><a class="social" href="{{ p.cv | relative_url }}" target="_blank" rel="noopener">CV<span class="arr" aria-hidden="true">↗</span></a></li>
+  {%- endif %}
+</ul>

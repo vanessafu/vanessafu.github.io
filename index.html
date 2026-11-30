@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% include hero.html %}
+
+{%- comment -%}
+  Sections are driven by _data/profile.yml → sections.
+  Reorder / remove entries there; each id maps to _includes/sections/<id>.html
+{%- endcomment -%}
+{% for s in site.data.profile.sections %}
+  {%- capture num %}{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}{% endcapture -%}
+  {% case s.id %}
+    {% when "about" %}{% include sections/about.html num=num s=s %}
+    {% when "experience" %}{% include sections/experience.html num=num s=s %}
+    {% when "research" %}{% include sections/research.html num=num s=s %}
+    {% when "projects" %}{% include sections/projects.html num=num s=s %}
+    {% when "interests" %}{% include sections/interests.html num=num s=s %}
+    {% when "contact" %}{% include sections/contact.html num=num s=s %}
+  {% endcase %}
+{% endfor %}

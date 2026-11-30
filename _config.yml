@@ -1,0 +1,27 @@
+# ---------------------------------------------------------------
+#  Site settings
+#  Almost everything you'll want to edit lives in _data/*.yml
+# ---------------------------------------------------------------
+title: Vanessa Fu
+description: >-
+  Vanessa Fu — computer science & AI research. Multilingual NLP,
+  mathematical reasoning, and representation learning.
+url: "https://vanessafu.github.io"
+baseurl: ""
+lang: en
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - .DS_Store

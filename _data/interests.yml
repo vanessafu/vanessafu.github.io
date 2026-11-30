@@ -1,0 +1,33 @@
+# ---------------------------------------------------------------
+#  Interests
+#  research: numbered list (left column)
+#  beyond:   small "specimen" cards (right column)
+#            color = palette name, glyph = weave | curve | field | wave | branch | contour
+# ---------------------------------------------------------------
+research:
+  - title: Cross-lingual representations
+    text: What is shared between languages inside a model, and what is not.
+  - title: Reasoning & faithfulness
+    text: When a chain of thought is an explanation — and when it is decoration.
+  - title: Evaluation methodology
+    text: Benchmarks that measure the thing we think they measure.
+  - title: Geometry of latent spaces
+    text: Structure, curvature and clusters in learned embeddings.
+
+beyond:                                  # TODO: make these yours
+  - title: Film photography
+    text: 35mm, mostly expired stock.
+    color: mauve
+    glyph: contour
+  - title: Botanical drawing
+    text: Pressed flowers & pencil studies.
+    color: sage
+    glyph: branch
+  - title: Generative art
+    text: Small systems, unexpected shapes.
+    color: blue
+    glyph: curve
+  - title: Languages
+    text: Collecting words without translations.
+    color: butter
+    glyph: weave

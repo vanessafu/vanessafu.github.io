@@ -1,0 +1,50 @@
+# ---------------------------------------------------------------
+#  Projects.
+#  colors: two palette names for the card's colour plate
+#          (blue, sage, olive, mauve, plum, brick, rose, butter, apricot)
+#  glyph:  weave | curve | field | wave | branch | contour
+#  featured: true → spans the full width
+# ---------------------------------------------------------------
+- title: Polyglot Math Bench
+  kind: Research tool
+  year: 2026
+  featured: true
+  colors: [plum, olive]
+  glyph: contour
+  text: >-
+    A parallel benchmark and evaluation harness for mathematical reasoning
+    across twelve languages, with step-level consistency metrics.
+  tags: [Python, PyTorch, HF Datasets]
+  links:
+    - label: GitHub
+      url: "#"
+    - label: Paper
+      url: "#"
+
+- title: Latent Garden
+  kind: Visualisation
+  year: 2025
+  colors: [blue, rose]
+  glyph: field
+  text: >-
+    An interactive explorer for embedding spaces — sentences grow as
+    branches, clusters bloom where meanings meet.
+  tags: [TypeScript, WebGL, UMAP]
+  links:
+    - label: Demo
+      url: "#"
+    - label: GitHub
+      url: "#"
+
+- title: Spectral Sketches
+  kind: Audio ML
+  year: 2024
+  colors: [sage, mauve]
+  glyph: wave
+  text: >-
+    Self-supervised audio embeddings for few-shot sound classification,
+    trained on field recordings.
+  tags: [PyTorch, torchaudio]
+  links:
+    - label: GitHub
+      url: "#"

@@ -1,0 +1,34 @@
+<section id="projects" class="section" data-section>
+  <div class="wrap">
+    {% include section-head.html num=include.num title=include.s.title note=include.s.note %}
+
+    <ul class="projects">
+      {%- for pr in site.data.projects %}
+      {%- assign c1 = pr.colors[0] | default: 'sage' %}
+      {%- assign c2 = pr.colors[1] | default: 'mauve' %}
+      <li class="project reveal{% if pr.featured %} featured{% endif %}" style="--c1: var(--{{ c1 }}); --c2: var(--{{ c2 }})">
+        <div class="plate">
+          <span class="wash" aria-hidden="true"></span>
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" data-glyph="{{ pr.glyph | default: 'branch' }}" data-seed="{{ forloop.index | times: 101 }}" aria-hidden="true"></svg>
+          <span class="plate-meta"><span>P.{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><span>{{ pr.year }}</span></span>
+        </div>
+        <div class="project-body">
+          <p class="kind">{{ pr.kind }}</p>
+          <h3>{{ pr.title }}</h3>
+          <p class="project-text">{{ pr.text }}</p>
+          {%- if pr.tags %}
+          <ul class="tags">{% for t in pr.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>
+          {%- endif %}
+          {%- if pr.links %}
+          <div class="project-links">
+            {%- for l in pr.links %}
+            <a class="chip" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} ↗</a>
+            {%- endfor %}
+          </div>
+          {%- endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

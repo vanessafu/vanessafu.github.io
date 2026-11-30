@@ -1,0 +1,46 @@
+{%- assign p = site.data.profile -%}
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ p.name }} — {{ p.job_title }}</title>
+  <meta name="description" content="{{ site.description | strip_newlines | strip }}">
+  <meta name="author" content="{{ p.name }}">
+  <meta name="theme-color" content="#F0EDE2">
+  <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{ p.name }}">
+  <meta property="og:description" content="{{ p.tagline }}">
+  <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}/">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <script>document.documentElement.classList.add('js')</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": {{ p.name | jsonify }},
+    "jobTitle": {{ p.job_title | jsonify }},
+    "url": {{ site.url | append: site.baseurl | jsonify }},
+    "sameAs": {{ site.data.socials | map: "url" | jsonify }}
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  {% include nav.html %}
+  <main id="main">
+    {{ content }}
+  </main>
+  <div class="grain" aria-hidden="true"></div>
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

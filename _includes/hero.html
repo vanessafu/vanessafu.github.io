@@ -1,0 +1,30 @@
+{%- assign p = site.data.profile -%}
+<section class="hero" aria-label="Introduction">
+  <div class="atmos" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <span class="blob b4"></span><span class="blob b5"></span>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="kicker">{{ p.job_title }}</p>
+      <h1 class="name">{{ p.first_name }} <em>{{ p.last_name }}</em></h1>
+      <p class="tagline">{{ p.tagline }}</p>
+
+      <ul class="hero-meta">
+        <li><span class="lbl">Field</span>{{ p.roles | join: " · " }}</li>
+        <li><span class="lbl">Based in</span>{{ p.location }}</li>
+      </ul>
+
+      {% include socials.html %}
+    </div>
+
+    <figure class="specimen" aria-hidden="true">
+      <svg id="specimen" viewBox="0 0 600 720" preserveAspectRatio="xMidYMax meet"></svg>
+      <figcaption>
+        <span>fig. 01 — specimen <span data-seed>no. 0000</span></span>
+        <button class="regrow" type="button" data-regrow>grow another ↻</button>
+      </figcaption>
+    </figure>
+  </div>
+</section>
