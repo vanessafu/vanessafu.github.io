@@ -23,6 +23,11 @@
           {%- if e.description %}
           <div class="tl-desc">{{ e.description | markdownify }}</div>
           {%- endif %}
+          {%- if e.details %}
+          <dl class="tl-details">
+            {%- for d in e.details %}<dt>{{ d.label }}</dt><dd>{{ d.value }}</dd>{% endfor %}
+          </dl>
+          {%- endif %}
           {%- if e.tags %}
           <ul class="tags">{% for t in e.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>
           {%- endif %}
@@ -30,5 +35,21 @@
       </li>
       {%- endfor %}
     </ol>
+
+    {%- if site.data.awards and site.data.awards.size > 0 %}
+    <div class="sub-head reveal">
+      <h3>Honors &amp; Awards</h3>
+    </div>
+    <ul class="awards reveal">
+      {%- for a in site.data.awards %}
+      <li>
+        <span class="aw-year">{{ a.year }}</span>
+        <svg class="orn aw-orn" aria-hidden="true"><use href="#orn-bloom"/></svg>
+        <span class="aw-title">{{ a.title }}</span>
+        <span class="aw-org">{{ a.org }}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
   </div>
 </section>

@@ -13,24 +13,36 @@
         </div>
       </div>
 
+      {%- if p.about.interests %}
       <aside class="about-side reveal">
-        <dl class="glance">
-          {%- for g in p.glance %}
-          <dt>{{ g.label }}</dt><dd>{{ g.value }}</dd>
+        <h3 class="mini-head"><svg class="orn" aria-hidden="true"><use href="#orn-apple"/></svg>Research interests</h3>
+        <ol class="ri">
+          {%- for r in p.about.interests %}
+          <li>
+            <div>
+              <h4>{{ r.title }}</h4>
+              <p>{{ r.text }}</p>
+              {%- if r.keywords %}<p class="ri-kw">{{ r.keywords | join: " · " }}</p>{% endif %}
+            </div>
+          </li>
           {%- endfor %}
-        </dl>
-
-        {%- if site.data.news and site.data.news.size > 0 %}
-        <div class="news">
-          <h3 class="mini-head">Recent</h3>
-          <ul>
-            {%- for n in site.data.news limit: 5 %}
-            <li><time>{{ n.date }}</time><div>{{ n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div></li>
-            {%- endfor %}
-          </ul>
-        </div>
-        {%- endif %}
+        </ol>
       </aside>
+      {%- endif %}
     </div>
+
+    {%- if p.about.skills %}
+    <div class="toolbox sec-body reveal">
+      <h3 class="mini-head"><svg class="orn" aria-hidden="true"><use href="#orn-sprig"/></svg>Toolbox</h3>
+      <dl>
+        {%- for g in p.about.skills %}
+        <div class="tool-row">
+          <dt>{{ g.label }}</dt>
+          <dd><ul class="tags">{% for t in g.items %}<li class="tag">{{ t }}</li>{% endfor %}</ul></dd>
+        </div>
+        {%- endfor %}
+      </dl>
+    </div>
+    {%- endif %}
   </div>
 </section>

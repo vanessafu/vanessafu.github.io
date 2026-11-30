@@ -17,6 +17,7 @@
       <p class="tagline">{{ p.tagline }}</p>
 
       <ul class="hero-meta">
+        {%- if p.current %}<li class="now"><span class="lbl"><i class="pulse" aria-hidden="true"></i>Now</span>{{ p.current }}</li>{% endif %}
         <li><span class="lbl">Field</span>{{ p.roles | join: " · " }}</li>
         <li><span class="lbl">Based in</span>{{ p.location }}</li>
       </ul>

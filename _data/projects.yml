@@ -1,20 +1,24 @@
 # ---------------------------------------------------------------
-#  Projects.
-#  colors: two palette names for the card's colour plate
-#          (blue, sage, olive, mauve, plum, brick, rose, butter, apricot)
-#  glyph:  weave | curve | field | wave | branch | contour
-#  featured: true → spans the full width
+#  Projects — shown as rows on a timeline (newest first).
+#  period:     shown in the left column (e.g. "2025 — 2026" or "2024")
+#  colors:     two palette names for the thumbnail plate
+#              (blue, sage, olive, mauve, plum, brick, rose, butter, apricot)
+#  glyph:      weave | curve | field | wave | branch | contour
+#  highlights: short bullet points (results, numbers, what you did)
 # ---------------------------------------------------------------
 - title: Polyglot Math Bench
   kind: Research tool
-  year: 2026
-  featured: true
+  period: 2025 — 2026
+  role: Lead developer
   colors: [plum, olive]
   glyph: contour
   text: >-
     A parallel benchmark and evaluation harness for mathematical reasoning
     across twelve languages, with step-level consistency metrics.
-  tags: [Python, PyTorch, HF Datasets]
+  highlights:
+    - 12 languages · 8.4k parallel problems · 30+ models evaluated
+    - Basis of our EMNLP 2026 paper
+  tags: [Python, PyTorch, HF Datasets, vLLM]
   links:
     - label: GitHub
       url: "#"
@@ -23,12 +27,15 @@
 
 - title: Latent Garden
   kind: Visualisation
-  year: 2025
+  period: "2025"
+  role: Solo project
   colors: [blue, rose]
   glyph: field
   text: >-
     An interactive explorer for embedding spaces — sentences grow as
     branches, clusters bloom where meanings meet.
+  highlights:
+    - Renders 100k embeddings at 60 fps in the browser
   tags: [TypeScript, WebGL, UMAP]
   links:
     - label: Demo
@@ -38,12 +45,15 @@
 
 - title: Spectral Sketches
   kind: Audio ML
-  year: 2024
+  period: "2024"
+  role: Course project · team of 3
   colors: [sage, mauve]
   glyph: wave
   text: >-
     Self-supervised audio embeddings for few-shot sound classification,
     trained on field recordings.
+  highlights:
+    - +9% few-shot accuracy over a supervised baseline on ESC-50
   tags: [PyTorch, torchaudio]
   links:
     - label: GitHub

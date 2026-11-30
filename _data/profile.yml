@@ -15,6 +15,7 @@ author_name: Vanessa Fu
 tagline: Exploring intelligence, language, and the representations that connect them.
 roles: [Computer Science, AI Research, Machine Learning]
 location: Munich, Germany
+current: Research Assistant · Technical University of Munich   # TODO — shown as "Now" in the hero
 email: hello@example.com          # TODO: your email
 cv: ""                            # e.g. /assets/pdf/cv.pdf — leave "" to hide the CV link
 
@@ -24,7 +25,7 @@ cv: ""                            # e.g. /assets/pdf/cv.pdf — leave "" to hide
 sections:
   - id: about
     title: About
-    note: Who I am, briefly
+    note: Who I am & what I study
     icon: leaf
     tint: sage
   - id: experience
@@ -44,7 +45,7 @@ sections:
     tint: rose
   - id: interests
     title: Interests
-    note: In and out of the lab
+    note: Outside the lab
     icon: bloom
     tint: butter
   - id: contact
@@ -65,17 +66,31 @@ about:
       between languages, and how we can measure it honestly.
     - >-
       Before research, I trained in Informatics at the Technical University of Munich.
-      Outside of work I look at plants, take film photographs, and think a lot about
-      how structure grows out of simple rules — in nature and in networks.
+      I'm currently looking for **PhD positions** and research collaborations
+      starting in 2027.
 
-glance:
-  - label: Currently
-    value: Research on multilingual reasoning   # TODO
-  - label: Based in
-    value: Munich, Germany
-  - label: Focus
-    value: NLP · Reasoning · Representations
-  - label: Languages
-    value: English, Chinese, German             # TODO
-  - label: Open to
-    value: Research collaborations, PhD / RA positions
+  # Research interests — the numbered list next to the intro
+  interests:
+    - title: Cross-lingual representations
+      text: What is shared between languages inside a model, and what is not.
+      keywords: [multilingual LMs, transfer, alignment]
+    - title: Reasoning & faithfulness
+      text: When a chain of thought is an explanation — and when it is decoration.
+      keywords: [math reasoning, CoT, evaluation]
+    - title: Evaluation methodology
+      text: Benchmarks that measure the thing we think they measure.
+      keywords: [benchmarks, robustness, contamination]
+    - title: Geometry of latent spaces
+      text: Structure, curvature and clusters in learned embeddings.
+      keywords: [probing, interpretability]
+
+  # Toolbox — compact rows under the intro
+  skills:
+    - label: Languages
+      items: [Python, C++, TypeScript, SQL, LaTeX]
+    - label: ML / NLP
+      items: [PyTorch, JAX, Hugging Face, vLLM, scikit-learn]
+    - label: Research
+      items: [LLM evaluation, probing, multilingual benchmarks, statistics]
+    - label: Spoken
+      items: [English, Chinese (native), German]             # TODO

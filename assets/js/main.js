@@ -231,11 +231,13 @@
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
   // Colour pools: base, then six pools anchored around the frame
   //  [top-left, right, bottom, accent near centre-right, accent lower-left, centre glow]
+  // spread: pool radius multiplier — bigger pools overlap more and melt into each other
   const PALETTES = {
-    light: ['#E9EAE2', '#9FB298', '#B79DB2', '#8EA2B5', '#D9A3B0', '#E7DB9C', '#DCD0E2'],
-    dark:  ['#2C2331', '#7A3A39', '#4D6478', '#6E5873', '#B57F90', '#A9786A', '#5A4462'],
-    // hero in dark mode: matte black glass with olive, plum, eye-blue, brick and an orchid glow
-    night: ['#110F14', '#3C4630', '#4A2F52', '#1D3352', '#6E2A2E', '#7C4F7B', '#28243F'],
+    light: { spread: 1.0,  c: ['#E9EAE2', '#9FB298', '#B79DB2', '#8EA2B5', '#D9A3B0', '#E7DB9C', '#DCD0E2'] },
+    dark:  { spread: 1.0,  c: ['#2C2331', '#7A3A39', '#4D6478', '#6E5873', '#B57F90', '#A9786A', '#5A4462'] },
+    // hero in dark mode: the contact palette's softness, quieter — matte black glass,
+    // olive mist, plum, eye-blue, a low brick ember and an orchid haze
+    night: { spread: 1.35, c: ['#1C171F', '#3A4231', '#402E47', '#22314A', '#572D31', '#5C435E', '#2D2841'] },
   };
 
   const VERT = `attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}`;
@@ -243,30 +245,48 @@
 precision highp float;
 varying vec2 v;
 uniform vec2 u_res; uniform float u_time; uniform vec2 u_mouse; uniform float u_mstr; uniform float u_light;
+uniform float u_spread;
 uniform vec3 u_c[7];
+uniform vec4 u_rip[8];   // ripples: x, y, birth time, strength
 float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x), mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x), u.y); }
 float fbm(vec2 p){ float s=0., a=.5; mat2 m=mat2(1.6,1.2,-1.2,1.6);
   for(int i=0;i<5;i++){ s+=a*noise(p); p=m*p+3.1; a*=.5; } return s; }
 // a soft colour pool centred at c (radius r) — distance measured in screen-ish units
-float pool(vec2 w, vec2 c, float r, float asp){ vec2 d=(w-c)*vec2(asp*.62,1.); return smoothstep(r,0.,length(d)); }
+float pool(vec2 w, vec2 c, float r, float asp){ vec2 d=(w-c)*vec2(asp*.62,1.); return smoothstep(r*u_spread,0.,length(d)); }
 void main(){
   float asp=u_res.x/u_res.y;
   float t=u_time*.05;
+
+  // water ripples spreading from where the cursor has been
+  vec2 disp=vec2(0.); float ring=0.;
+  for(int i=0;i<8;i++){
+    vec4 R=u_rip[i];
+    float age=u_time-R.z;
+    if(age<0.||age>4.) continue;
+    vec2 dd=(v-R.xy)*vec2(asp,1.);
+    float dist=length(dd);
+    float front=age*.17;
+    float env=exp(-pow((dist-front)*8.,2.))*exp(-age*.95)*R.w*smoothstep(0.,.1,age);
+    float wave=sin((dist-front)*52.)*env;
+    disp+=dd/(dist+.001)*wave;
+    ring+=wave;
+  }
+
   vec2 k=vec2(asp,1.)*1.1;
-  vec2 p=v*k, mp=u_mouse*k;
+  vec2 p=v*k+disp*.3, mp=u_mouse*k;
   // the cursor stirs the water: a soft swirl around it
   vec2 d=(v-u_mouse)*vec2(asp,1.);
-  float md=exp(-dot(d,d)*6.)*u_mstr;
-  float an=md*2.2; mat2 rot=mat2(cos(an),-sin(an),sin(an),cos(an));
+  float md=exp(-dot(d,d)*4.)*u_mstr;
+  float an=md*2.8; mat2 rot=mat2(cos(an),-sin(an),sin(an),cos(an));
   p=mp+rot*(p-mp);
   // domain-warped flow field
   vec2 q=vec2(fbm(p+vec2(0.,t)), fbm(p+vec2(5.2,1.3)-t*.8));
   vec2 r=vec2(fbm(p+2.6*q+vec2(1.7,9.2)+t*.5), fbm(p+2.6*q+vec2(8.3,2.8)-t*.4));
   float f=fbm(p+3.*r);
-  // the flow displaces where we sample the colour pools -> liquid, rippling mesh gradient
-  vec2 w=v+(q-.5)*.42+(r-.5)*.3;
+  // the flow (and the ripples) displace where we sample the colour pools -> liquid mesh gradient
+  vec2 w=v+(q-.5)*.42+(r-.5)*.3+disp*.05;
   vec3 col=u_c[0];
   col=mix(col,u_c[1],pool(w,vec2(.08,.92)+.05*vec2(sin(t*1.3),cos(t*1.1)),.95,asp));
   col=mix(col,u_c[2],pool(w,vec2(.95,.62)+.06*vec2(cos(t*.9),sin(t*1.2)),.85,asp)*.9);
@@ -277,15 +297,19 @@ void main(){
   // tonal mist from the flow itself
   col*=.94+.12*f;
   // faint wet light: thin contour threads drifting with the water
-  float th=smoothstep(.022,0.,abs(fract(f*4.-t*.9)-.5)-.0)*smoothstep(.4,.7,f);
+  float th=smoothstep(.022,0.,abs(fract(f*4.-t*.9)-.5))*smoothstep(.4,.7,f);
   vec3 lite=mix(u_c[4],vec3(1.,.995,.98),u_light);
+  vec3 sheen=mix(vec3(.80,.74,.86),vec3(1.,.995,.98),u_light);   // light caught on the water
   col=mix(col,lite,th*mix(.10,.14,u_light));
-  col=mix(col,lite,md*.12);
+  // ripple crests catch light, troughs darken slightly
+  col=mix(col,sheen,clamp(ring,0.,1.)*mix(.22,.30,u_light));
+  col*=1.-clamp(-ring,0.,1.)*.07;
+  col=mix(col,sheen,md*mix(.10,.16,u_light));
   // photographic vignette on dark palettes
-  float vig=smoothstep(1.3,.3,length((v-vec2(.55,.5))*vec2(asp*.75,1.)));
-  col*=mix(.55+.45*vig,1.,u_light);
+  float vig=smoothstep(1.35,.3,length((v-vec2(.55,.5))*vec2(asp*.75,1.)));
+  col*=mix(.68+.32*vig,1.,u_light);
   // analog grain, flickering at ~12fps like film
-  col+=(hash(floor(gl_FragCoord.xy)+fract(floor(u_time*12.)*.618)*91.7)-.5)*mix(.065,.055,u_light);
+  col+=(hash(floor(gl_FragCoord.xy)+fract(floor(u_time*12.)*.618)*91.7)-.5)*mix(.06,.055,u_light);
   gl_FragColor=vec4(col,1.);
 }`;
 
@@ -311,12 +335,14 @@ void main(){
 
     const U = (n) => gl.getUniformLocation(prog, n);
     const uRes = U('u_res'), uTime = U('u_time'), uMouse = U('u_mouse'), uMstr = U('u_mstr');
-    const uLight = U('u_light'), uC = U('u_c');
+    const uLight = U('u_light'), uC = U('u_c'), uSpread = U('u_spread'), uRip = U('u_rip');
     const setPalette = () => {
       const mode = canvas.dataset.flow === 'dark' ? 'dark'
         : root.getAttribute('data-theme') === 'dark' ? 'night' : 'light';
+      const pal = PALETTES[mode];
       gl.uniform1f(uLight, mode === 'light' ? 1 : 0);
-      gl.uniform3fv(uC, new Float32Array(PALETTES[mode].flatMap(hex)));
+      gl.uniform1f(uSpread, pal.spread);
+      gl.uniform3fv(uC, new Float32Array(pal.c.flatMap(hex)));
     };
     setPalette();
 
@@ -332,25 +358,48 @@ void main(){
       }
     };
 
+    const t0 = Math.random() * 200;
+    const clock = () => t0 + performance.now() / 1000;
+
+    // ripples: a small ring buffer of (x, y, birth, strength)
+    const RIPS = 8;
+    const rip = new Float32Array(RIPS * 4);
+    for (let i = 0; i < RIPS; i++) rip[i * 4 + 2] = -1e4;
+    let ri = 0;
+    const last = { x: -1e4, y: -1e4, t: 0 };
+    const addRipple = (x, y, strength) => {
+      rip.set([x, y, clock(), strength], ri * 4);
+      ri = (ri + 1) % RIPS;
+    };
+
     const host = canvas.closest('section');
     const mouse = { x: 0.7, y: 0.5, tx: 0.7, ty: 0.5, s: 0, ts: 0 };
-    host.addEventListener('pointermove', (e) => {
+    const toUV = (e) => {
       const r = canvas.getBoundingClientRect();
-      mouse.tx = (e.clientX - r.left) / r.width;
-      mouse.ty = 1 - (e.clientY - r.top) / r.height;
+      return [(e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height];
+    };
+    host.addEventListener('pointermove', (e) => {
+      [mouse.tx, mouse.ty] = toUV(e);
       mouse.ts = 1;
+      // drop a ripple every ~60px of travel, like a fingertip trailed through water
+      const now = performance.now();
+      if (Math.hypot(e.clientX - last.x, e.clientY - last.y) > 60 && now - last.t > 90) {
+        addRipple(mouse.tx, mouse.ty, 0.6);
+        last.x = e.clientX; last.y = e.clientY; last.t = now;
+      }
     }, { passive: true });
+    host.addEventListener('pointerdown', (e) => { const [x, y] = toUV(e); addRipple(x, y, 1.2); });
     host.addEventListener('pointerleave', () => { mouse.ts = 0; });
 
-    const t0 = Math.random() * 200;
     const draw = (now) => {
       resize();
-      mouse.x += (mouse.tx - mouse.x) * 0.035;
-      mouse.y += (mouse.ty - mouse.y) * 0.035;
-      mouse.s += (mouse.ts - mouse.s) * 0.02;
+      mouse.x += (mouse.tx - mouse.x) * 0.06;
+      mouse.y += (mouse.ty - mouse.y) * 0.06;
+      mouse.s += (mouse.ts - mouse.s) * 0.04;
       gl.uniform1f(uTime, t0 + now / 1000);
       gl.uniform2f(uMouse, mouse.x, mouse.y);
       gl.uniform1f(uMstr, mouse.s);
+      gl.uniform4fv(uRip, rip);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
 

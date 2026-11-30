@@ -2,33 +2,49 @@
   <div class="wrap">
     {% include section-head.html num=include.num s=include.s %}
 
-    <ul class="projects">
+    <ol class="tl prj">
       {%- for pr in site.data.projects %}
       {%- assign c1 = pr.colors[0] | default: 'sage' %}
       {%- assign c2 = pr.colors[1] | default: 'mauve' %}
-      <li class="project reveal{% if pr.featured %} featured{% endif %}" style="--c1: var(--{{ c1 }}); --c2: var(--{{ c2 }})">
-        <div class="plate">
-          <span class="wash" aria-hidden="true"></span>
-          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" data-glyph="{{ pr.glyph | default: 'branch' }}" data-seed="{{ forloop.index | times: 101 }}" aria-hidden="true"></svg>
-          <span class="plate-meta"><span>P.{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><span>{{ pr.year }}</span></span>
-        </div>
-        <div class="project-body">
-          <p class="kind">{{ pr.kind }}</p>
-          <h3>{{ pr.title }}</h3>
-          <p class="project-text">{{ pr.text }}</p>
-          {%- if pr.tags %}
-          <ul class="tags">{% for t in pr.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>
-          {%- endif %}
-          {%- if pr.links %}
-          <div class="project-links">
-            {%- for l in pr.links %}
-            <a class="chip" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} ↗</a>
-            {%- endfor %}
+      <li class="tl-item reveal" style="--c1: var(--{{ c1 }}); --c2: var(--{{ c2 }}); --c: var(--{{ c1 }})">
+        <p class="tl-date">
+          {%- assign parts = pr.period | split: " — " -%}
+          <span>{{ parts[0] }}</span>{% if parts[1] %}<span class="tl-dash">—</span><span>{{ parts[1] }}</span>{% endif %}
+        </p>
+        <div class="tl-body">
+          <svg class="mark" aria-hidden="true"><use href="#orn-sprig"/></svg>
+          <div class="prj-row">
+            <div class="plate prj-thumb">
+              <span class="wash" aria-hidden="true"></span>
+              <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" data-glyph="{{ pr.glyph | default: 'branch' }}" data-seed="{{ forloop.index | times: 101 }}" aria-hidden="true"></svg>
+              <span class="plate-meta"><span>P.{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span></span>
+            </div>
+            <div class="prj-main">
+              <p class="kind">{{ pr.kind }}{% if pr.role %}<span class="prj-role"> · {{ pr.role }}</span>{% endif %}</p>
+              <h3 class="tl-role">{{ pr.title }}</h3>
+              <p class="prj-text">{{ pr.text }}</p>
+              {%- if pr.highlights %}
+              <ul class="prj-hl">
+                {%- for h in pr.highlights %}<li>{{ h }}</li>{% endfor %}
+              </ul>
+              {%- endif %}
+              <div class="prj-foot">
+                {%- if pr.tags %}
+                <ul class="tags">{% for t in pr.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>
+                {%- endif %}
+                {%- if pr.links %}
+                <div class="project-links">
+                  {%- for l in pr.links %}
+                  <a class="chip" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} ↗</a>
+                  {%- endfor %}
+                </div>
+                {%- endif %}
+              </div>
+            </div>
           </div>
-          {%- endif %}
         </div>
       </li>
       {%- endfor %}
-    </ul>
+    </ol>
   </div>
 </section>

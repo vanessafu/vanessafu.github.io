@@ -41,6 +41,9 @@
           <h4 class="pub-title">{{ pub.title }}</h4>
           <p class="pub-authors">{{ pub.authors | replace: me, me_html }}</p>
           <p class="pub-venue"><em>{{ pub.venue }}</em>{% if pub.note %}<span class="pub-note">{{ pub.note }}</span>{% endif %}</p>
+          {%- if pub.tldr %}
+          <p class="pub-tldr"><span>TL;DR</span>{{ pub.tldr }}</p>
+          {%- endif %}
           <div class="pub-links">
             {%- if pub.abstract %}
             <button class="chip" type="button" data-toggle="abs-{{ pid }}" aria-expanded="false" aria-controls="abs-{{ pid }}">Abstract</button>

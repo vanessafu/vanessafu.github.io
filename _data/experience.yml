@@ -2,6 +2,8 @@
 #  Experience timeline (newest first).
 #  type: education | research | industry | teaching  → sets the leaf colour
 #  description: Markdown (a "- " list works well)
+#  details: optional label/value pairs shown as a compact table
+#           (supervisor, thesis, grade, team, ...)
 # ---------------------------------------------------------------
 - start: 2025
   end: Present
@@ -13,6 +15,12 @@
   description: |
     - Multilingual evaluation of mathematical reasoning in large language models.
     - Probing how numerical and logical structure is represented across languages.
+    - Co-authored two papers (EMNLP 2026, WMT 2026).
+  details:
+    - label: Supervisor
+      value: Prof. Name Surname
+    - label: Focus
+      value: Multilingual reasoning, evaluation
   tags: [Multilingual NLP, LLM Evaluation, PyTorch]
 
 - start: 2024
@@ -25,6 +33,9 @@
   description: |
     - Built and evaluated audio representation models for downstream classification.
     - Shipped a data pipeline that cut experiment turnaround from days to hours.
+  details:
+    - label: Team
+      value: Applied ML · Audio
   tags: [Audio ML, Representation Learning]
 
 - start: 2023
@@ -46,5 +57,12 @@
   location: Munich, Germany
   type: education
   description: |
-    Thesis on cross-lingual transfer in pretrained language models.
+    Focus on machine learning and natural language processing.
+  details:
+    - label: Thesis
+      value: Cross-lingual Transfer in Pretrained Language Models
+    - label: Grade
+      value: "1.3"
+    - label: Courses
+      value: Machine Learning · NLP · Probability Theory · Linear Algebra
   tags: [Machine Learning, NLP, Mathematics]
