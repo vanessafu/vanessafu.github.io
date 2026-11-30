@@ -72,11 +72,10 @@ about:
   # Research interests — the numbered list next to the intro
   interests:
     - title: Multilingual & low-resource NLP
-      text: Making language models work where data is scarce and noisy — and transfer across languages.
-      keywords: [low-resource MT, cross-lingual transfer, data curation]
+      text: Making language models work where data is scarce and noisy.
+      keywords: [low-resource, cross-lingual transfer, data curation]
     - title: Representation learning & interpretability
       text: What LLMs learn in their latent spaces, and how knowledge and reasoning are encoded there.
-      keywords: [LLM representations, Logit Lens, ablation, activation steering]
     - title: Multimodal & medical AI
       text: Learning across speech, text and images — including medical image reconstruction.
       keywords: [audio-text, CT / MRI / PET, image reconstruction]
