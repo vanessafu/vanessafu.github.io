@@ -11,8 +11,6 @@
 # ---------------------------------------------------------------
 - id: photography
   title: Photography
-  note: Fog · rain · city lights
-  text: Light, weather and cities — mostly at the edges of the day.
   wood: dark
   photos:
     - src: /assets/img/interests/photo-fog.jpg
@@ -26,7 +24,6 @@
 - id: traveling
   title: Traveling
   note: Seaside cliffs
-  text: Coastlines, old towns and long walks with a camera.
   wood: oak
   photos:
     - src: /assets/img/interests/travel-cliffs.jpg
@@ -35,8 +32,6 @@
 
 - id: bouldering
   title: Bouldering
-  note: Indoor wall
-  text: Puzzles you solve with your hands and feet.
   wood: oak
   photos:
     - src: /assets/img/interests/bouldering.jpg
@@ -45,8 +40,6 @@
 
 - id: musical
   title: Musicals
-  note: Curtain call
-  text: Live theatre — and the songs that stay with you afterwards.
   wood: black
   photos:
     - src: /assets/img/interests/musical-stage.jpg
@@ -55,8 +48,6 @@
 
 - id: plants
   title: Plants & Nature
-  note: On instant film
-  text: Small green things on the windowsill, big green places outside.
   wood: white
   photos:
     - src: /assets/img/interests/plants.jpg

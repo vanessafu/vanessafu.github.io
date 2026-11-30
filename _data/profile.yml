@@ -55,7 +55,7 @@ sections:
 # ---- About ----
 about:
   lede: >-
-    Believe the underlying structures can connect seemingly disparate phenomena. Through numbers, I explore how knowledge is represented, transferred, and generalized across languages and modalities. Beyond research, I also build end-to-end systems.
+    I believe the underlying structures can connect seemingly disparate phenomena. Through numbers, I explore how knowledge is *represented, transferred, and generalized* across languages and modalities. Beyond research, I also build end-to-end systems.
   body:
     - >-
       I'm a Computer Science (Informatik) undergraduate at the **Technical University

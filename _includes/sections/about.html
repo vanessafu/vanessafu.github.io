@@ -3,9 +3,10 @@
   <div class="wrap">
     {% include section-head.html num=include.num s=include.s %}
 
+    <p class="lede sec-body reveal">{{ p.about.lede | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+
     <div class="about sec-body">
       <div class="about-main reveal">
-        <p class="lede">{{ p.about.lede | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
         <div class="prose">
           {%- for para in p.about.body %}
           {{ para | markdownify }}

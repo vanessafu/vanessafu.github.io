@@ -3,9 +3,7 @@
 #  Delete any entry you don't use; order here = order on the page.
 # ---------------------------------------------------------------
 - label: GitHub
-  url: https://github.com/vanessafu                          # TODO: check your GitHub username
-- label: Scholar
-  url: https://scholar.google.com/citations?user=YOUR_ID      # TODO
+  url: https://github.com/vanessafu                          # TODO: check your GitHub username    # TODO
 - label: LinkedIn
   url: https://www.linkedin.com/in/zitong-f-646b0b334/            # TODO
 - label: Hugging Face
