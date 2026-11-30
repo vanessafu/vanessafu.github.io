@@ -237,7 +237,7 @@
     dark:  { spread: 1.0,  c: ['#2C2331', '#7A3A39', '#4D6478', '#6E5873', '#B57F90', '#A9786A', '#5A4462'] },
     // hero in dark mode: the contact palette's softness, quieter — matte black glass,
     // olive mist, plum, eye-blue, a low brick ember and an orchid haze
-    night: { spread: 1.35, c: ['#1C171F', '#3A4231', '#402E47', '#22314A', '#572D31', '#5C435E', '#2D2841'] },
+    night: { spread: 1.35, c: ['#1C171F', '#34475A', '#402E47', '#22314A', '#444B30', '#5C435E', '#3D3029'] },
   };
 
   const VERT = `attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}`;
