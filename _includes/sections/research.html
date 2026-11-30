@@ -5,20 +5,28 @@
     {% include section-head.html num=include.num s=include.s %}
 
     {%- if site.data.research %}
-    <ul class="themes">
+    <div class="sub-head reveal">
+      <h3>Research Interests</h3>
+    </div>
+    <ul class="rkw reveal">
       {%- for t in site.data.research %}
-      <li class="theme reveal" style="--c: var(--{{ t.color | default: 'sage' }})">
-        <div class="theme-plate">
-          <svg viewBox="0 0 200 150" data-glyph="{{ t.glyph | default: 'branch' }}" data-seed="{{ forloop.index | times: 37 }}" aria-hidden="true"></svg>
-        </div>
-        <h3>{{ t.title }}</h3>
-        <p>{{ t.text }}</p>
-        {%- if t.keywords %}
-        <p class="kw">{{ t.keywords | join: " · " }}</p>
-        {%- endif %}
+      <li class="rkw-row" style="--c: var(--{{ t.color | default: 'sage' }})">
+        <h4><svg class="orn" aria-hidden="true"><use href="#orn-bloom"/></svg>{{ t.title }}</h4>
+        <ul class="tags">{% for k in t.keywords %}<li class="tag">{{ k }}</li>{% endfor %}</ul>
       </li>
       {%- endfor %}
     </ul>
+    {%- endif %}
+
+    {%- if site.data.research_experience %}
+    <div class="sub-head reveal">
+      <h3>Research Experience</h3>
+    </div>
+    <ol class="tl">
+      {%- for e in site.data.research_experience %}
+      {% include tl-item.html e=e type="research" %}
+      {%- endfor %}
+    </ol>
     {%- endif %}
 
     <div class="sub-head reveal">

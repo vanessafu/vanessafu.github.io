@@ -1,28 +1,19 @@
 # ---------------------------------------------------------------
-#  Research themes — the four cards above the publication list.
-#  glyph: weave | curve | field | wave | branch | contour   (generative motif)
-#  color: any palette name — blue, sage, olive, mauve, plum, brick, rose, butter, apricot
+#  Research interests — keyword rows at the top of the Research section.
+#  color: tint of the little flower — blue, sage, olive, mauve, plum, brick, rose, butter, apricot
 # ---------------------------------------------------------------
-- title: Low-Resource NLP
-  glyph: weave
+- title: Multilingual & Low-Resource NLP
   color: blue
-  text: Machine translation and LLM fine-tuning where data is scarce and noisy.
-  keywords: [low-resource MT, data curation, LoRA]
+  keywords: [low-resource MT, cross-lingual transfer, data curation, LoRA fine-tuning]
 
 - title: Mathematical Reasoning
-  glyph: curve
   color: mauve
-  text: Whether reasoning in LLMs transfers across languages — or stays tied to one.
-  keywords: [cross-lingual transfer, multilingual LLMs]
+  keywords: [multilingual LLMs, language independence, reasoning transfer]
 
 - title: Interpretability
-  glyph: field
   color: sage
-  text: Looking inside the latent space to see how reasoning is encoded.
-  keywords: [Logit Lens, ablation, activation steering]
+  keywords: [Logit Lens, layer ablation, activation steering, latent spaces]
 
-- title: Multimodal Learning
-  glyph: wave
+- title: Multimodal & Reliable AI
   color: rose
-  text: Speech and text together — towards depression severity estimation.
-  keywords: [WavLM, ASR, PHQ-8]
+  keywords: [speech + text, WavLM, ASR, RAG, human-in-the-loop]

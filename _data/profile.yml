@@ -7,7 +7,7 @@ name: Zitong Fu
 first_name: Zitong
 last_name: Fu
 monogram: Z.F.
-job_title: Informatics @ TUM · LLM & NLP Research
+job_title: Informatics @ TUM · Undergraduate
 
 # Exactly as it appears in author lists — it gets highlighted in Publications.
 author_name: Zitong Fu
@@ -30,12 +30,12 @@ sections:
     tint: sage
   - id: experience
     title: Experience
-    note: Education, research & work
+    note: Education & work
     icon: spiral
     tint: mauve
   - id: research
     title: Research
-    note: Themes & publications
+    note: Interests, experience & publications
     icon: apple
     tint: blue
   - id: projects

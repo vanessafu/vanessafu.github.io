@@ -21,10 +21,12 @@
     - Synthesised and open-sourced a multimodal evaluation dataset of realistic construction scenarios (DE / EN / PL / TR)
   tags: [ASR, VLMs, LLMs, RAG]
   links:
+    - label: Demo video
+      url: https://drive.google.com/file/d/17bbdzEaoBZq-9nChJJXxahP6JocUe_Xn/view?usp=sharing     # TODO: replace with the video's share link
     - label: Dataset
       url: https://huggingface.co/datasets/vanessaaaa1224/sitevox-scenarios
-    # - label: GitHub
-    #   url: ""
+    - label: GitHub
+      url: https://github.com/vanessafu/SiteVox-site-manager-ai-assisant
 
 - title: CareerCompass
   kind: GenAI web application
@@ -39,10 +41,11 @@
     - Built a skill ontology with transitive closure to capture implicit skill relationships — much better skill coverage and gap analysis
     - Applied MMR reranking to balance relevance and diversity, reducing near-duplicate recommendations
   tags: [RAG, Knowledge graph, MMR, GenAI]
-  # links:                                     # TODO: add Demo / GitHub links
-  #   - label: GitHub
-  #     url: ""
-
+  links:
+    - label: Demo
+      url: https://drive.google.com/file/d/1O16SBk5gTE9z5wzdqW3AelWEO_SN_pRr/view?usp=sharing
+    - label: GitHub
+      url: https://github.com/vanessafu/GenAI-Career-Compass.git
 - title: Tourism Recommender System
   kind: Recommender system
   period: Oct 2025 — Jan 2026
@@ -55,6 +58,6 @@
     - Built the recommendation backend — data preprocessing, filtering and embedding-based ranking
     - Redesigned and implemented the entire new front-end UI and integrated it with the existing system
   tags: [Embeddings, Ranking, Full-stack]
-  # links:                                     # TODO: add links
-  #   - label: GitHub
-  #     url: ""
+  links:
+    - label: Demo video
+      url: https://drive.google.com/file/d/1Br_hAbhkfxGohPvM4rjgmVYDySHP9pFg/view?usp=sharing

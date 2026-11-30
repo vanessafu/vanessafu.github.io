@@ -1,0 +1,28 @@
+{%- assign e = include.e -%}
+<li class="tl-item reveal">
+  <p class="tl-date"><span>{{ e.start }}</span>{% if e.end %}<span class="tl-dash">—</span><span>{{ e.end }}</span>{% endif %}</p>
+  <div class="tl-body">
+    <svg class="mark t-{{ e.type | default: include.type | default: 'research' }}" aria-hidden="true"><use href="#orn-butterfly"/></svg>
+    <h3 class="tl-role">{{ e.role }}</h3>
+    <p class="tl-org">
+      {%- if e.org_url and e.org_url != "" %}<a href="{{ e.org_url }}" target="_blank" rel="noopener">{{ e.org }}</a>{% else %}{{ e.org }}{% endif -%}
+      {%- if e.location and e.location != "" %}<span class="loc"> · {{ e.location }}</span>{% endif -%}
+    </p>
+    {%- if e.description %}
+    <div class="tl-desc">{{ e.description | markdownify }}</div>
+    {%- endif %}
+    {%- if e.details %}
+    <dl class="tl-details">
+      {%- for d in e.details %}<dt>{{ d.label }}</dt><dd>{{ d.value }}</dd>{% endfor %}
+    </dl>
+    {%- endif %}
+    {%- if e.links %}
+    <div class="tl-links">
+      {%- for l in e.links %}<a class="chip" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} ↗</a>{% endfor %}
+    </div>
+    {%- endif %}
+    {%- if e.tags %}
+    <ul class="tags">{% for t in e.tags %}<li class="tag">{{ t }}</li>{% endfor %}</ul>
+    {%- endif %}
+  </div>
+</li>
