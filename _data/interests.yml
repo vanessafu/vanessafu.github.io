@@ -11,6 +11,7 @@
 # ---------------------------------------------------------------
 - id: photography
   title: Photography
+  text: Capturing the world through my own perspective.
   wood: dark
   photos:
     - src: /assets/img/interests/photo-fog.jpg
@@ -23,7 +24,7 @@
 
 - id: traveling
   title: Traveling
-  note: Seaside cliffs
+  text: Exploring different cultures, cities, and ways of life.
   wood: oak
   photos:
     - src: /assets/img/interests/travel-cliffs.jpg
@@ -32,6 +33,7 @@
 
 - id: bouldering
   title: Bouldering
+  text: Like solving a mathematical puzzle, one move at a time.
   wood: oak
   photos:
     - src: /assets/img/interests/bouldering.jpg
@@ -40,6 +42,7 @@
 
 - id: musical
   title: Musicals
+  text: Drawn to stories that inspire, uplift, and move people.
   wood: black
   photos:
     - src: /assets/img/interests/musical-stage.jpg
@@ -48,6 +51,7 @@
 
 - id: plants
   title: Plants & Nature
+  text: Finding beauty in quiet growth and the details of nature.
   wood: white
   photos:
     - src: /assets/img/interests/plants.jpg

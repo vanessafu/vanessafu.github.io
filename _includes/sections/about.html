@@ -32,18 +32,6 @@
       {%- endif %}
     </div>
 
-    {%- if p.about.skills %}
-    <div class="toolbox sec-body reveal">
-      <h3 class="mini-head"><svg class="orn" aria-hidden="true"><use href="#orn-sprig"/></svg>Toolbox</h3>
-      <dl>
-        {%- for g in p.about.skills %}
-        <div class="tool-row">
-          <dt>{{ g.label }}</dt>
-          <dd><ul class="tags">{% for t in g.items %}<li class="tag">{{ t }}</li>{% endfor %}</ul></dd>
-        </div>
-        {%- endfor %}
-      </dl>
-    </div>
     {%- endif %}
   </div>
 </section>

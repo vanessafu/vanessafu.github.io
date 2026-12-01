@@ -80,13 +80,13 @@ about:
       text: Learning across speech, text and images — including medical image reconstruction.
       keywords: [audio-text, CT / MRI / PET, image reconstruction]
 
-  # Toolbox — compact rows under the intro
-  skills:
-    - label: AI / ML
-      items: [PyTorch, scikit-learn, Hugging Face Transformers, PEFT / LoRA, RAG]
-    - label: Programming
-      items: [Python, Java, C/C++, R]
-    - label: Web & tools
-      items: [Node.js, React, Spring Boot, Git, Docker, PostgreSQL, ChromaDB, FastAPI]
-    - label: Languages
-      items: [Chinese (native), English, German]
+  # # Toolbox — compact rows under the intro
+  # skills:
+  #   - label: AI / ML
+  #     items: [PyTorch, scikit-learn, Hugging Face Transformers, PEFT / LoRA, RAG]
+  #   - label: Programming
+  #     items: [Python, Java, C/C++, R]
+  #   - label: Web & tools
+  #     items: [Node.js, React, Spring Boot, Git, Docker, PostgreSQL, ChromaDB, FastAPI]
+  #   - label: Languages
+  #     items: [Chinese (native), English, German]

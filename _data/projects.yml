@@ -18,10 +18,10 @@
     A local, multilingual, multimodal AI assistant for construction-site
     management and documentation, on mobile and desktop.
   highlights:
-    - Designed the system architecture and built the initial end-to-end pipeline integrating ASR, VLMs and LLMs for multilingual, multimodal inputs
-    - Developed a RAG pipeline for retrieving legal regulations and project documents to support site tracking and reporting
-    - Implemented confidence-aware extraction, source references and human-in-the-loop verification
-    - Designed and conducted benchmarks and evaluations; co-created and open-sourced a multimodal evaluation dataset covering realistic construction scenarios (DE / EN / PL / TR)
+    - Designed the system architecture and built the end-to-end pipeline integrating ASR, VLMs and LLMs
+    - RAG pipeline for retrieving legal regulations and project documents to support site tracking and reporting
+    - Confidence-aware extraction, source references and human-in-the-loop verification
+    - Co-created and open-sourced a multimodal evaluation dataset covering realistic construction scenarios (DE / EN / PL / TR)
   tags: [ASR, VLMs, LLMs, RAG]
   links:
     - label: Demo video

@@ -47,3 +47,19 @@
     - label: Paper
       url: https://www2.statmt.org/wmt26/pdf/2026.wmt-1.212.pdf
   tags: [Low-resource MT, Qwen, Data curation, Multi-task]
+
+- start: Nov 2025
+  end: Jan 2026
+  role: "Water Simulation in Animated Films: From Physical Accuracy to Visual Plausibility"
+  org: Technical University of Munich
+  org_url: https://www.tum.de
+  description: |
+    - Surveyed modern production water-simulation methods for **efficient, artist-controllable, visually plausible** cinematic water.
+    - Covered Eulerian, Lagrangian and hybrid **FLIP / APIC** solvers, multi-scale adaptivity (narrow-band level sets, OpenVDB, multi-scale SPH) and **multi-layer production pipelines** — with case studies from Pixar films.
+  details:
+    - label: Type
+      value: Survey paper
+  links:
+    - label: Paper (PDF)
+      url: https://drive.google.com/file/d/1FhEXAya55hFw6yfWhtOWyY3W7oYmii8H/view?usp=sharing
+  tags: [Fluid simulation, Computer graphics, FLIP / APIC, SPH, VFX]
