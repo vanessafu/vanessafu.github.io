@@ -19,16 +19,13 @@
 
 - start: Sep 2026
   end: Present
-  role: "Bachelor's Thesis — Cross-Lingual Transfer and Language Independence in Multilingual Mathematical Reasoning"
+  role: "Cross-Lingual Transfer and Language Independence in Multilingual Mathematical Reasoning"
   org: Technical University of Munich
   org_url: https://www.tum.de
   description: |
     - Investigating **whether machine-translation fine-tuning improves mathematical reasoning** of LLMs in low-resource languages.
     - Exploring the language independence of mathematical reasoning through **cross-lingual transfer experiments**.
     - **Interpretability:** applying layer ablation, Logit Lens and activation steering to examine how mathematical reasoning is encoded in LLM latent spaces.
-  details:
-    - label: Area
-      value: Multilingual NLP · Mathematical Reasoning · Interpretability
   tags: [Multilingual NLP, Math Reasoning, Interpretability]
 
 - start: May 2026
@@ -40,9 +37,6 @@
   description: |
     - **Data curation:** built a multi-stage preprocessing pipeline (structural filtering, LID, semantic assessment, deduplication) to counter data scarcity and noise in low-resource settings.
     - **Model tuning:** optimised fine-tuning strategies for Qwen 2B models — hyperparameter tuning and multi-task optimisation to resolve task interference.
-  details:
-    - label: Output
-      value: Paper in the Proceedings of the Eleventh Conference on Machine Translation (WMT)
   links:
     - label: Paper
       url: https://www2.statmt.org/wmt26/pdf/2026.wmt-1.212.pdf

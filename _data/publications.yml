@@ -13,7 +13,7 @@
   year: 2026
   color: blue
   note: Shared task
-  tldr: A multi-stage data-curation pipeline plus multi-task fine-tuning of a small Qwen model to tackle data scarcity and noise in low-resource Ukrainian.
+  tldr: One compact Qwen3.5-2B model handles five Ukrainian tasks (translation, spelling and grammar correction, QA, math reasoning) via two-stage multi-task fine-tuning with data replay against forgetting, beating the official baseline and scoring best on every task except QA.
   links:
     - label: PDF
       url: https://www2.statmt.org/wmt26/pdf/2026.wmt-1.212.pdf
