@@ -45,7 +45,7 @@
     - Refined prompt-based PDF information extraction to improve skill and job representation and alignment
     - Designed a skill ontology with transitive closure to capture implicit skill relationships and improve skill-gap analysis
     - Designed embedding-based, multi-dimensional recommendation strategies with weighted relevance scoring and MMR reranking for recommendation diversity
-  tags: [RAG, Knowledge graph, MMR, GenAI]
+  tags: [RAG, Knowledge graph, MMR, GenAI, Recommendation Algorithm]
   links:
     - label: Demo
       url: https://drive.google.com/file/d/1O16SBk5gTE9z5wzdqW3AelWEO_SN_pRr/view?usp=sharing
@@ -65,7 +65,7 @@
   highlights:
     - Built the recommendation backend — data preprocessing, filtering and embedding-based ranking
     - Redesigned and implemented the entire new front-end UI and integrated it with the existing system
-  tags: [Embeddings, Ranking, Full-stack]
+  tags: [Embeddings, UI design, Full-stack]
   links:
     - label: Demo video
       url: https://drive.google.com/file/d/1Br_hAbhkfxGohPvM4rjgmVYDySHP9pFg/view?usp=sharing
