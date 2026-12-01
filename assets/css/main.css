@@ -412,7 +412,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; }
 
 /* ---------- research ---------- */
 /* research interests: one row per area — title + keywords, no images */
-#research .research-tl { margin-bottom: clamp(64px, 8vw, 104px); }
+#research .pubs { margin-bottom: clamp(64px, 8vw, 104px); }
 .tl-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 
 .sub-head {

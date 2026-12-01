@@ -27,14 +27,9 @@ sections:
     note: Who I am & what I study
     icon: leaf
     tint: sage
-  - id: experience
-    title: Experience
-    note: Education & work
-    icon: spiral
-    tint: mauve
   - id: research
     title: Research
-    note: Experience & publications
+    note: Publications & experience
     icon: apple
     tint: blue
   - id: projects
@@ -42,6 +37,11 @@ sections:
     note: Things I've built
     icon: sprig
     tint: rose
+  - id: experience
+    title: Experience
+    note: Education & work
+    icon: spiral
+    tint: mauve
   - id: interests
     title: Interests
     note: Outside the lab

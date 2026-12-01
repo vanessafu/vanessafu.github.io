@@ -4,17 +4,6 @@
   <div class="wrap">
     {% include section-head.html num=include.num s=include.s %}
 
-    {%- if site.data.research_experience %}
-    <div class="sub-head reveal">
-      <h3>Research Experience</h3>
-    </div>
-    <ol class="tl research-tl">
-      {%- for e in site.data.research_experience %}
-      {% include tl-item.html e=e type="research" %}
-      {%- endfor %}
-    </ol>
-    {%- endif %}
-
     <div class="sub-head reveal">
       <h3>Publications</h3>
       {%- assign scholar = site.data.socials | where: "label", "Scholar" | first %}
@@ -62,5 +51,16 @@
       </li>
       {%- endfor %}
     </ol>
+
+    {%- if site.data.research_experience %}
+    <div class="sub-head reveal">
+      <h3>Research Experience</h3>
+    </div>
+    <ol class="tl research-tl">
+      {%- for e in site.data.research_experience %}
+      {% include tl-item.html e=e type="research" %}
+      {%- endfor %}
+    </ol>
+    {%- endif %}
   </div>
 </section>
