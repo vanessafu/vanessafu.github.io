@@ -15,8 +15,9 @@
   location: Munich, Germany
   type: industry
   description: |
-    - **Solely implemented and delivered an end-to-end full-stack website**: a learning platform for TUM students.
+    - **Solely implemented and delivered an end-to-end full-stack website**(https://dmi.eda.cit.tum.de): a learning platform for TUM students.
     - Owned the complete software lifecycle, from requirements analysis to deployment.
+    - Implemented deterministic mathetaical task generation and automated verification engine to evaluate student submissions in real time with instant feedback
   tags: [Full-stack, Web development]
 
 - start: Oct 2023
