@@ -4,6 +4,7 @@
 #  colors:     two palette names for the thumbnail plate
 #              (blue, sage, olive, mauve, plum, brick, rose, butter, apricot)
 #  image:      optional cover picture (replaces the colour plate + glyph)
+#  image_fit:  optional — "contain" shows the whole picture (for diagrams) instead of cropping
 #  glyph:      weave | curve | field | wave | branch | contour   (used when there is no image)
 #  highlights: short bullet points (results, numbers, what you did)
 # ---------------------------------------------------------------
@@ -74,6 +75,8 @@
   period: May 2025 — Aug 2025
   role: Data Parsing, MPU & Test Generation
   colors: [blue, sage]
+  image: /assets/img/projects/memory-controller.png
+  image_fit: contain                           # diagram — show it whole instead of cropping
   glyph: weave
   text: >-
     A cycle-based SystemC model of a memory controller for a Tiny RISC-V

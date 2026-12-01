@@ -9,7 +9,7 @@
       <li class="prj-card reveal" style="--c1: var(--{{ c1 }}); --c2: var(--{{ c2 }}); --c: var(--{{ c1 }})">
         <div class="plate prj-thumb">
           {%- if pr.image %}
-          <img class="prj-img" src="{{ pr.image | relative_url }}" alt="{{ pr.title }} — cover" loading="lazy" decoding="async">
+          <img class="prj-img{% if pr.image_fit == 'contain' %} prj-img--contain{% endif %}" src="{{ pr.image | relative_url }}" alt="{{ pr.title }} — cover" loading="lazy" decoding="async">
           {%- else %}
           <span class="wash" aria-hidden="true"></span>
           <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" data-glyph="{{ pr.glyph | default: 'branch' }}" data-seed="{{ forloop.index | times: 101 }}" aria-hidden="true"></svg>
