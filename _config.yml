@@ -25,3 +25,4 @@ exclude:
   - vendor
   - .bundle
   - .DS_Store
+  - gra25sproject-t003

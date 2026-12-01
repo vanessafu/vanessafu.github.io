@@ -68,3 +68,21 @@
   links:
     - label: Demo video
       url: https://drive.google.com/file/d/1Br_hAbhkfxGohPvM4rjgmVYDySHP9pFg/view?usp=sharing
+
+- title: Memory Controller Simulation in SystemC
+  kind: Course project · Hardware simulation (TUM GRA)
+  period: May 2025 — Aug 2025
+  role: Data Parsing, MPU & Test Generation
+  colors: [blue, sage]
+  glyph: weave
+  text: >-
+    A cycle-based SystemC model of a memory controller for a Tiny RISC-V
+    system, with configurable ROM, main memory and a memory protection unit,
+    driven by CSV request traces from a C command-line front end.
+  highlights:
+    - Simulated a full memory system in SystemC — memory controller, ROM with configurable size / latency / content, main memory and a memory protection unit — reporting total cycles and errors
+    - Address mapping across ROM and main memory, 1-byte and 4-byte reads / writes, cross-boundary reads and read-modify-write for partial writes
+    - Block-level access control — the first writer claims a block, and the MPU rejects other users' reads and writes to it
+    - Optional x86-style alignment mode that splits misaligned accesses into aligned bus operations
+    - Configurable C command-line front end with a robust parser for ROM images and CSV request traces, validated by unit tests and reference-model integration tests
+  tags: [SystemC, C / C++, Computer architecture, Testing]
