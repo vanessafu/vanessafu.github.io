@@ -16,13 +16,13 @@
   image: /assets/img/projects/sitevox.jpg
   glyph: contour
   text: >-
-    A local, multilingual, multimodal AI assistant for construction-site
-    management and documentation, on mobile and desktop.
+    Local, multilingual, multimodal AI assistant for construction-site
+    management and documentation (mobile & desktop).
   highlights:
-    - Designed the system architecture and built the end-to-end pipeline integrating ASR, VLMs and LLMs
-    - RAG pipeline for retrieving legal regulations and project documents to support site tracking and reporting
-    - Confidence-aware extraction, source references and human-in-the-loop verification
-    - Co-created and open-sourced a multimodal evaluation dataset covering realistic construction scenarios (DE / EN / PL / TR)
+    - Designed the system architecture and end-to-end ASR → VLM → LLM pipeline
+    - Built RAG over legal regulations and project documents
+    - Implemented confidence-aware extraction with source citations and human-in-the-loop review
+    - Co-created an open-source multimodal evaluation dataset (DE / EN / PL / TR)
   tags: [ASR, VLMs, LLMs, RAG]
   links:
     - label: Demo video
@@ -82,9 +82,8 @@
     A cycle-based SystemC model of a memory controller for a Tiny RISC-V
     system.
   highlights:
-    - Simulated a full memory system in SystemC — memory controller, ROM with configurable size / latency / content, main memory and a memory protection unit — reporting total cycles and errors
-    - Address mapping across ROM and main memory, 1-byte and 4-byte reads / writes, cross-boundary reads and read-modify-write for partial writes
-    - Block-level access control — the first writer claims a block, and the MPU rejects other users' reads and writes to it
-    - Optional x86-style alignment mode that splits misaligned accesses into aligned bus operations
-    - Configurable C command-line front end with a robust parser for ROM images and CSV request traces, validated by unit tests and reference-model integration tests
+    - Modular SystemC design — configurable ROM, main memory and MPU
+    - Memory-mapped ROM / RAM with byte and word access, cross-boundary reads and read-modify-write
+    - Ownership-based block protection via the MPU
+    - C CLI front end with validated ROM / CSV parsing; unit and reference-model integration tests
   tags: [SystemC, C / C++, Computer architecture]
