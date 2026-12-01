@@ -177,7 +177,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; }
 .theme-toggle .orn { position: absolute; width: 18px; height: 18px; transition: opacity .6s var(--ease), transform .8s var(--ease); }
 .theme-toggle .to-light { opacity: 0; transform: rotate(-90deg) scale(.6); }
 [data-theme="dark"] .theme-toggle .to-dark { opacity: 0; transform: rotate(90deg) scale(.6); }
-[data-theme="dark"] .theme-toggle .to-light { opacity: 1; transform: none; color: #E9C9D2; }
+[data-theme="dark"] .theme-toggle .to-light { opacity: 1; transform: none; color: #EBCFA8; }
 .nav-links { display: flex; gap: clamp(16px, 2.4vw, 32px); }
 .nav-links a {
   position: relative; display: inline-flex; gap: 6px; padding: 6px 0;
