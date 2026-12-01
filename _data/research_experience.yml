@@ -40,6 +40,8 @@
   links:
     - label: Paper
       url: https://www2.statmt.org/wmt26/pdf/2026.wmt-1.212.pdf
+    - label: GitHub
+      url: https://github.com/vanessafu/nlp-2026-low-resource-ukrainian-mt-qa
   tags: [Low-resource MT, Qwen, Data curation, Multi-task]
 
 - start: Nov 2025
