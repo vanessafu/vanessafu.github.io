@@ -275,7 +275,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; }
 .section::before { width: 58vw; height: 46vw; max-height: 720px; top: 4%; left: -22vw; background: var(--wash-a, var(--sage)); opacity: .3; }
 .section::after  { width: 40vw; height: 34vw; max-height: 560px; top: 38%; right: -16vw; background: var(--wash-b, var(--lavender)); opacity: .32; }
 #about      { --wash-a: var(--sage);  --wash-b: var(--lavender); }
-#experience { --wash-a: var(--fog-blue); --wash-b: var(--mauve); }
+#experience { --wash-a: var(--sage); --wash-b: var(--mauve); }   /* bridges projects (lavender/sage) → interests (butter/rose) */
+#experience::before { top: 18%; }
+#experience::after  { top: 55%; }
 #research   { --wash-a: var(--blue);  --wash-b: var(--rose); }
 #research::before { opacity: .16; }
 #projects   { --wash-a: var(--lavender); --wash-b: var(--sage); }
@@ -706,7 +708,7 @@ body { transition: background-color .7s var(--ease), color .7s var(--ease); }
 [data-theme="dark"] .section::before { opacity: .2; }
 [data-theme="dark"] .section::after  { opacity: .2; }
 [data-theme="dark"] #about      { --wash-a: var(--olive); --wash-b: var(--plum); }
-[data-theme="dark"] #experience { --wash-a: var(--blue);  --wash-b: var(--plum); }
+[data-theme="dark"] #experience { --wash-a: var(--mauve); --wash-b: var(--plum); }
 [data-theme="dark"] #research   { --wash-a: var(--blue);  --wash-b: var(--brick); }
 [data-theme="dark"] #projects   { --wash-a: var(--plum);  --wash-b: var(--olive); }
 [data-theme="dark"] #interests  { --wash-a: var(--brick); --wash-b: var(--mauve); }
