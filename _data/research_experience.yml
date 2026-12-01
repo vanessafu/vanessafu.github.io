@@ -42,7 +42,7 @@
       url: https://www2.statmt.org/wmt26/pdf/2026.wmt-1.212.pdf
     - label: GitHub
       url: https://github.com/vanessafu/nlp-2026-low-resource-ukrainian-mt-qa
-  tags: [Low-resource MT, Qwen, Data curation, Multi-task]
+  tags: [Low-resource, LoRA fine-tuning, Multi-task]
 
 - start: Nov 2025
   end: Jan 2026
@@ -54,7 +54,7 @@
     - Covered Eulerian, Lagrangian and hybrid **FLIP / APIC** solvers, multi-scale adaptivity (narrow-band level sets, OpenVDB, multi-scale SPH) and **multi-layer production pipelines** — with case studies from Pixar films.
   details:
     - label: Type
-      value: Survey paper
+      value: Survey paper - Seminar
   links:
     - label: Paper (PDF)
       url: https://drive.google.com/file/d/1FhEXAya55hFw6yfWhtOWyY3W7oYmii8H/view?usp=sharing
